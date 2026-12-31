@@ -615,7 +615,8 @@ fn read_line(l: &mut LineReader, raw: &[char]) -> (Line, Learnt) {
     } else {
         l.body = line.to_vec();
     }
-    let line_end = line.len();
+    // An indented = on its own leaves nothing of the line.
+    let line_end = line.len().max(lead);
     let only_note = |l: &mut LineReader| {
         l.marks.push(Mark(lead, line_end, MarkKind::Note));
         nothing(Line::new(LineKind::Note))

@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use mugai_rules::calculate::{Line, Names, Settings, Trouble, calculate, show};
+use mugai_rules::calculate::{Line, LineKind, Names, Settings, Trouble, calculate, show};
 use mugai_rules::days::Day;
 use mugai_rules::fraction::{Fraction, Rounding};
 use proptest::prelude::*;
@@ -111,6 +111,13 @@ fn a_long_line_of_brackets_is_refused() {
     assert_eq!(line.error.as_ref().unwrap().code, "tooManyBrackets");
     let powers = &run(&vec!["2"; 5000].join("^"), &Settings::default())[0];
     assert!(powers.error.is_some());
+}
+
+#[test]
+fn an_indented_equals_sign_alone_is_a_note() {
+    let line = &run("\t=\t", &Settings::default())[0];
+    assert_eq!(line.kind, LineKind::Note);
+    assert!(line.marks.iter().all(|m| m.0 <= m.1));
 }
 
 proptest! {
