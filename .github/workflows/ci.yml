@@ -24,8 +24,6 @@ jobs:
         with:
           cache: check
           tools: cargo-deny
-      # The shell is compiled with the page inside it. Any page will do here.
-      - run: mkdir -p apps/app/dist && touch apps/app/dist/index.html
       - run: pnpm lint
       - run: pnpm typecheck
       - name: The types made from Rust are current
@@ -46,7 +44,7 @@ jobs:
         with:
           cache: test
           tools: cargo-nextest
-      - run: cargo nextest run --workspace --exclude mugai-app --all-features --locked --no-tests=pass
+      - run: cargo nextest run --workspace --all-features --locked --no-tests=pass
       - run: pnpm test:ts
 
   phones:
