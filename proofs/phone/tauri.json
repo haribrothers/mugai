@@ -1,0 +1,10 @@
+{
+  "productName": "Mugai Proof",
+  "identifier": "app.mugai.proof.phone",
+  "build": {
+    "beforeBuildCommand": "",
+    "beforeDevCommand": "",
+    "devUrl": null,
+    "frontendDist": "../../../proofs/phone"
+  }
+}

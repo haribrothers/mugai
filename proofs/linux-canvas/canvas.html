@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>measuring</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font: 13px sans-serif;
+        background: #f7f6f2;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+      }
+      p {
+        position: fixed;
+        left: 12px;
+        bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true"><g id="board"></g></svg>
+    <p id="now"></p>
+    <script>
+      // 500 shapes with words, and a line between each and the next: moved, zoomed and dragged about.
+      const board = document.getElementById("board");
+      const make = (name, set, inside = board) => {
+        const e = document.createElementNS("http://www.w3.org/2000/svg", name);
+        for (const k in set) e.setAttribute(k, set[k]);
+        return inside.appendChild(e);
+      };
+      const colours = ["#fde8b0", "#cfe6d8", "#d8e2f5", "#f4d6d2", "#ffffff"];
+      const at = (i) => [(i % 25) * 130, Math.floor(i / 25) * 110];
+      for (let i = 0; i < 499; i++) {
+        const [x, y] = at(i);
+        const [a, b] = at(i + 1);
+        const d = `M${x + 55} ${y + 40}C${x + 110} ${y + 100} ${a - 20} ${b - 30} ${a + 55} ${b + 40}`;
+        make("path", { d, fill: "none", stroke: "#8a8f8b", "stroke-width": 1.5 });
+      }
+      const shapes = Array.from({ length: 500 }, (_, i) => {
+        const [x, y] = at(i);
+        const g = make("g", { transform: `translate(${x} ${y})` });
+        const look = { fill: colours[i % 5], stroke: "#174b3a", "stroke-width": 1.5 };
+        if (i % 3 === 0) make("rect", { width: 110, height: 80, rx: 12, ...look }, g);
+        else if (i % 3 === 1) make("ellipse", { cx: 55, cy: 40, rx: 55, ry: 40, ...look }, g);
+        else make("path", { d: "M55 0L110 40L55 80L0 40Z", ...look }, g);
+        make("text", { x: 55, y: 45, "text-anchor": "middle" }, g).textContent = `Shape ${i + 1}`;
+        return g;
+      });
+
+      const gaps = [];
+      let start;
+      let last;
+      function draw(now) {
+        start ??= now;
+        if (last) gaps.push(now - last);
+        last = now;
+        const s = (now - start) / 1000;
+        const zoom = 0.45 + 0.25 * Math.sin(s);
+        const [x, y] = [40 + 60 * Math.sin(s * 2), 30 + 40 * Math.cos(s * 2)];
+        board.setAttribute("transform", `translate(${x} ${y}) scale(${zoom})`);
+        // Twenty at a time are dragged, as after a selection.
+        for (let i = 3; i < 500; i += 25) {
+          const [x, y] = at(i);
+          const [a, b] = [x + 40 * Math.sin(s * 4), y + 40 * Math.cos(s * 4)];
+          shapes[i].setAttribute("transform", `translate(${a} ${b})`);
+        }
+        if (s < 15) return requestAnimationFrame(draw);
+        // The first second is starting up.
+        const used = gaps.slice(Math.round(gaps.length / 15)).sort((a, b) => a - b);
+        const middle = used.reduce((a, b) => a + b) / used.length;
+        const most = used[Math.floor(used.length * 0.95)];
+        const words = `${(1000 / middle).toFixed(1)} frames a second, 95% of them within ${most.toFixed(0)} ms, ${innerWidth} × ${innerHeight} at ${devicePixelRatio}`;
+        document.getElementById("now").textContent = words;
+        document.title = `result: ${words}`;
+      }
+      requestAnimationFrame(draw);
+    </script>
+  </body>
+</html>
