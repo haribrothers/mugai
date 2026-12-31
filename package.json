@@ -1,0 +1,43 @@
+{
+  "name": "mugai",
+  "private": true,
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @mugai/app tauri dev",
+    "dev:web": "node scripts/dev-web.mjs",
+    "dev:ios": "pnpm --filter @mugai/app tauri ios dev",
+    "dev:android": "pnpm --filter @mugai/app tauri android dev",
+    "dev:parts": "pnpm --filter @mugai/ui dev",
+    "test": "node scripts/run.mjs test:rust test:ts",
+    "test:rust": "cargo test --workspace --locked",
+    "test:ts": "vitest run",
+    "test:e2e": "playwright test",
+    "check:a11y": "playwright test --config playwright.parts.config.ts",
+    "lint": "node scripts/run.mjs lint:biome lint:deps lint:copy lint:rust",
+    "lint:biome": "biome check .",
+    "lint:deps": "depcruise --config .dependency-cruiser.mjs packages apps tests",
+    "lint:copy": "node scripts/check-copy.mjs",
+    "lint:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "typecheck": "turbo run typecheck",
+    "contract": "cargo run --quiet --locked -p mugai-contract --bin export-contract",
+    "wasm": "node scripts/build-wasm.mjs",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "dependency-cruiser": "^18.9.1",
+    "jsdom": "^31.3.0",
+    "oxc-parser": "^0.165.1",
+    "turbo": "^2.11.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

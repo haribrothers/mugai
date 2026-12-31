@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+# Kolam is made by the same people, so its newest version doesn't have to wait a day like the others.
+minimumReleaseAgeExclude:
+  - '@kolamui/*'
