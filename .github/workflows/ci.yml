@@ -1,0 +1,231 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  # Every commit on main keeps its own answer.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: check
+          tools: cargo-deny
+      # The shell is compiled with the page inside it. Any page will do here.
+      - run: mkdir -p apps/app/dist && touch apps/app/dist/index.html
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: The types made from Rust are current
+        run: pnpm contract && git diff --exit-code packages/contract
+      - run: cargo deny --all-features check
+
+  tests:
+    name: test on ${{ matrix.on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: test
+          tools: cargo-nextest
+      - run: cargo nextest run --workspace --exclude mugai-app --all-features --locked --no-tests=pass
+      - run: pnpm test:ts
+
+  phones:
+    name: compiles for ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: aarch64-apple-ios, on: macos-15 }
+          - { target: aarch64-linux-android, on: ubuntu-24.04 }
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: phones
+          targets: ${{ matrix.target }}
+          screens: "false"
+      - if: matrix.target == 'aarch64-linux-android'
+        run: |
+          tools="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "CC_aarch64_linux_android=$tools/aarch64-linux-android29-clang" >> "$GITHUB_ENV"
+          echo "AR_aarch64_linux_android=$tools/llvm-ar" >> "$GITHUB_ENV"
+      - run: cargo check --workspace --exclude mugai-app --exclude mugai-testkit --locked --target ${{ matrix.target }}
+
+  browser:
+    name: ${{ matrix.what }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { what: stories in Chromium, run: "pnpm test:e2e --project chromium", browsers: chromium }
+          - { what: parts 1 of 3, run: "pnpm check:a11y --shard 1/3", browsers: chromium }
+          - { what: parts 2 of 3, run: "pnpm check:a11y --shard 2/3", browsers: chromium }
+          - { what: parts 3 of 3, run: "pnpm check:a11y --shard 3/3", browsers: chromium }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: browser
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
+      - run: ${{ matrix.run }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: failed ${{ strategy.job-index }}
+          path: dist/test-results
+
+  stories-all:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: browser
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:e2e --project chromium --project webkit
+
+  # `main` asks for these two names. Each is green when everything of its kind is.
+  test:
+    if: always()
+    needs: [tests, phones]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.tests.result }} ${{ needs.phones.result }}" = "success success"
+  stories:
+    if: always()
+    needs: browser
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.browser.result }}" = success
+
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      apps: ${{ steps.look.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -z "$BASE" ] || ! git diff --quiet "$BASE...HEAD" -- apps/app plugins .github; then
+            echo "apps=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  apps:
+    name: app for ${{ matrix.for }}
+    needs: changes
+    if: needs.changes.outputs.apps == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { for: Mac, on: macos-15, targets: "aarch64-apple-darwin x86_64-apple-darwin" }
+          - { for: Windows, on: windows-2025 }
+          - { for: Ubuntu, on: ubuntu-24.04 }
+          - { for: iPhone, on: macos-15, targets: aarch64-apple-ios-sim }
+          - { for: Android, on: ubuntu-24.04, targets: x86_64-linux-android }
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: app-${{ matrix.for }}
+          targets: ${{ matrix.targets }}
+
+      - name: Build and start on a Mac
+        if: matrix.for == 'Mac'
+        run: |
+          pnpm --filter @mugai/app tauri build --ci --target universal-apple-darwin --bundles app
+          app=target/universal-apple-darwin/release/bundle/macos/Mugai.app
+          lipo -info "$app/Contents/MacOS/mugai"
+          node scripts/start-app.mjs computer "$app/Contents/MacOS/mugai"
+          ditto -c -k --keepParent "$app" mugai-mac.zip
+
+      - name: Build, install and start on Windows
+        if: matrix.for == 'Windows'
+        shell: pwsh
+        run: |
+          pnpm --filter @mugai/app tauri build --ci --bundles nsis
+          $installer = Get-Item target/release/bundle/nsis/*-setup.exe
+          Start-Process -Wait $installer /S
+          node scripts/start-app.mjs computer "$env:LOCALAPPDATA\Mugai\mugai.exe"
+
+      - name: Build, install and start on Ubuntu
+        if: matrix.for == 'Ubuntu'
+        run: |
+          pnpm --filter @mugai/app tauri build --ci --bundles deb,rpm
+          sudo apt-get install -qy ./target/release/bundle/deb/*.deb xvfb
+          xvfb-run -a node scripts/start-app.mjs computer /usr/bin/mugai
+
+      - name: Build and start on an iPhone simulator
+        if: matrix.for == 'iPhone'
+        run: |
+          pnpm --filter @mugai/app tauri ios build --ci --debug --target aarch64-sim
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
+          node scripts/start-app.mjs iphone "$(find apps/app/src-tauri/gen/apple/build -name 'Mugai.app' -type d | head -1)"
+          xcrun simctl io booted screenshot started.png
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.for == 'Android'
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build for Android
+        if: matrix.for == 'Android'
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          pnpm --filter @mugai/app tauri android build --ci --debug --apk --target x86_64
+          cp "$(find apps/app/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)" mugai.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Start on an Android emulator
+        if: matrix.for == 'Android'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: node scripts/start-app.mjs android mugai.apk && adb exec-out screencap -p > started.png
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app for ${{ matrix.for }}
+          if-no-files-found: ignore
+          path: |
+            mugai-mac.zip
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/deb/*.deb
+            target/release/bundle/rpm/*.rpm
+            mugai.apk
+            started.png

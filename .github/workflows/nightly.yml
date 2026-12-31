@@ -1,0 +1,67 @@
+name: Nightly
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: browser
+      - run: pnpm exec playwright install --with-deps
+      - run: pnpm test:e2e
+      - run: pnpm check:a11y
+
+  # The same random tests as in a pull request, with a hundred times as many cases.
+  random:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: nightly
+          screens: "false"
+      - run: cargo test --release --locked -p mugai-rules
+        env:
+          PROPTEST_CASES: "25600"
+
+  # New reports about crates and packages that are already in use.
+  advisories:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+        with:
+          tool: cargo-deny
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: cargo deny --all-features check advisories
+      - run: pnpm audit --audit-level high
+
+  # How fast 500 shapes move in the web view of the app on Linux, under Wayland. These machines have no
+  # graphics card, so a real computer is faster.
+  linux-canvas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends weston python3-gi gir1.2-webkit2-4.1 libgl1-mesa-dri fonts-dejavu-core dbus-x11
+      - run: |
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/wayland" && mkdir -m 700 "$XDG_RUNTIME_DIR"
+          weston --backend=headless --renderer=gl --width=1400 --height=900 --socket=wl-1 > weston.log 2>&1 &
+          sleep 3
+          export WAYLAND_DISPLAY=wl-1 GDK_BACKEND=wayland
+          dbus-run-session /usr/bin/python3 proofs/linux-canvas/window.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
