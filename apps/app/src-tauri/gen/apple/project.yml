@@ -1,6 +1,6 @@
 name: mugai-app
 options:
-  bundleIdPrefix: app.mugai
+  bundleIdPrefix: com.h4loom.mugai
   deploymentTarget:
     iOS: 17.0
 fileGroups: [../../src]
@@ -11,7 +11,7 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: Mugai
-      PRODUCT_BUNDLE_IDENTIFIER: app.mugai
+      PRODUCT_BUNDLE_IDENTIFIER: com.h4loom.mugai
 targetTemplates:
   app:
     type: application

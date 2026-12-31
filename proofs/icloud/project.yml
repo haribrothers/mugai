@@ -1,11 +1,11 @@
 # Made into an Xcode project with `xcodegen` (brew install xcodegen). TEAM is the id of the developer team.
 name: ICloudProof
 options:
-  bundleIdPrefix: app.mugai
+  bundleIdPrefix: com.h4loom.mugai
 settings:
   base:
     DEVELOPMENT_TEAM: ${TEAM}
-    PRODUCT_BUNDLE_IDENTIFIER: app.mugai.proof
+    PRODUCT_BUNDLE_IDENTIFIER: com.h4loom.mugai.proof
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
@@ -21,8 +21,8 @@ targets:
       path: Proof.entitlements
       properties:
         com.apple.developer.icloud-services: [CloudKit]
-        com.apple.developer.icloud-container-identifiers: [iCloud.app.mugai.proof]
-        keychain-access-groups: [$(AppIdentifierPrefix)app.mugai.proof]
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.h4loom.mugai.proof]
+        keychain-access-groups: [$(AppIdentifierPrefix)com.h4loom.mugai.proof]
   ProofPhone:
     type: application
     platform: iOS

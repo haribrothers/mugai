@@ -5,7 +5,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 
-const id = "app.mugai";
+const id = "com.h4loom.mugai";
 const seconds = 120;
 const [kind, file] = process.argv.slice(2);
 const run = (command, ...args) =>

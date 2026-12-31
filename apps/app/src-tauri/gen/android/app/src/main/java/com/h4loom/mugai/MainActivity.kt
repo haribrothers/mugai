@@ -1,4 +1,4 @@
-package app.mugai
+package com.h4loom.mugai
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

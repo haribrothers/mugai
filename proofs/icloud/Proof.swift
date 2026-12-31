@@ -33,7 +33,7 @@ struct Buttons: View {
 }
 
 enum Cloud {
-    static var database: CKDatabase { CKContainer(identifier: "iCloud.app.mugai.proof").privateCloudDatabase }
+    static var database: CKDatabase { CKContainer(identifier: "iCloud.com.h4loom.mugai.proof").privateCloudDatabase }
     static let zone = CKRecordZone(zoneName: "w-proof")
     static let id = CKRecord.ID(recordName: "changes/1/1.bin", zoneID: zone.zoneID)
 
@@ -56,7 +56,7 @@ enum Keychain {
     static var item: [CFString: Any] {
         [
             kSecClass: kSecClassGenericPassword,
-            kSecAttrService: "app.mugai.proof",
+            kSecAttrService: "com.h4loom.mugai.proof",
             kSecAttrAccount: "sync key",
             kSecAttrSynchronizable: true,
             kSecUseDataProtectionKeychain: true,
