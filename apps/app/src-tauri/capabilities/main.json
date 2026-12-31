@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the screens may ask of the shell: to run a command of the core, to say that they stand, and to hear of events.",
+  "windows": ["main"],
+  "permissions": ["allow-run", "allow-drawn", "core:event:allow-listen", "core:event:allow-unlisten"]
+}
