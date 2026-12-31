@@ -1,0 +1,333 @@
+{
+  "lockfileVersion": 1,
+  "items": {
+    "avatar": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "@kolamui/icons",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/avatar.tsx": "sha256-uR+QirYmXQv8CknNcqe7l3ZNRl9w0jHXwotO/S6yHMs="
+      }
+    },
+    "background": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "packages": [
+        "@kolamui/motion"
+      ],
+      "files": {
+        "src/lib/background.ts": "sha256-vAobFhTFQL5gqdK/lsH1cVA8zmQg25MHY91SOHNN20g="
+      }
+    },
+    "button": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/button.tsx": "sha256-XSXJHDnG52dVwpr8XbhRD1rRmw2/tnQVi2MR+iKHxVc="
+      }
+    },
+    "checkbox": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/checkbox.tsx": "sha256-aSvnDg70sCNkkT+GpAg8WvOmfqX2/9JJ2K3ZicI20iM="
+      }
+    },
+    "command-palette": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "dialog",
+        "icon",
+        "kbd"
+      ],
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/command-palette.tsx": "sha256-Bs/Oml4Q/X1Zu9EGXIc93H/PTgeJAxG9DGAC6meQ21k="
+      }
+    },
+    "context-menu": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "dropdown-menu"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/context-menu.tsx": "sha256-GQh6HHhvFzk3mJST4CIYSEG7fs0FUVBizJwqPlt3yCA="
+      }
+    },
+    "dawn-glow": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "background",
+        "light-pass"
+      ],
+      "packages": [
+        "@kolamui/motion",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/dawn-glow.tsx": "sha256-SHubzgq4HGQ/kE7dZp1T86onOarZTKNHOoCh03KTxN8=",
+        "src/kolam/dawn-glow.engine.ts": "sha256-RcgiXhqbwf4jDSGm45UL64cPNZ74sbZLB9+/f3Gufxw=",
+        "src/kolam/dawn-glow-curtain.engine.ts": "sha256-2RKVRwPEQmB868mX9IEmCo5SNjEvsklJuXtR+Zpxt9g=",
+        "src/kolam/dawn-glow-wave.engine.ts": "sha256-dUo7WwvzzuwhcXRKW51jQNXLbxlOiWwp2Z3ebR+XwoY="
+      }
+    },
+    "dialog": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "button",
+        "drawer",
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/dialog.tsx": "sha256-3Q5A1dmdZgTzMEcGGKcKwKuaHPWtrVcdCU75zxPfPvI="
+      }
+    },
+    "drawer": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "button"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/drawer.tsx": "sha256-+LyVDKS43vHasc5tkLCqlqYy/6F384B1QD561FdR/LY="
+      }
+    },
+    "dropdown-menu": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon",
+        "kbd"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/dropdown-menu.tsx": "sha256-vlbpLvtmw6ogm5cOk0Jtq78MPimGjaKF1vJkZ4r1kbQ="
+      }
+    },
+    "icon": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@kolamui/icons"
+      ],
+      "files": {
+        "src/kolam/icon.tsx": "sha256-OlqYQgnF4ZFx3zdnWs7QjMPGgBPC6z0Jjj8x5XjMjcU="
+      }
+    },
+    "input": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/input.tsx": "sha256-LPcm6OXERnuwmj01pdrMJQi401ieY6MtMVLEkLPk3MI="
+      }
+    },
+    "kbd": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/kbd.tsx": "sha256-zlcME5xYjRJmjM5InzrLN6uiVz1OrqXmchvoIzCo7ik="
+      }
+    },
+    "light-pass": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "uses": [
+        "background"
+      ],
+      "files": {
+        "src/lib/light-pass.ts": "sha256-uNKGtorMdFvEevK6jP5oYcM7OqCrwLTU/EwvWvMpnKU="
+      }
+    },
+    "popover": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "button"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/popover.tsx": "sha256-Tj0Sg2IAp16yesaDBtNfstkfJin7Qxut/XaLD8r0Jbg="
+      }
+    },
+    "scroll-area": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/scroll-area.tsx": "sha256-2jpcbDCiMf6noAd57G40y9BjRj6pU7s+nR6VzWBH+zY="
+      }
+    },
+    "segmented-control": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/segmented-control.tsx": "sha256-FTvL+jRuSDZQjEdTj4XiDl1z/btNZKTlS3AsHGUvHtc="
+      }
+    },
+    "sheet": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "button",
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/sheet.tsx": "sha256-0CUi7NDcO8TdKPM/aI9EOS2CXLm7I59Iqa5g0DqI4Z8="
+      }
+    },
+    "slider": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/slider.tsx": "sha256-jsxcboAPJQJDnxCVbh1DdFJhSJa7Az8IRG88xFdY5ew="
+      }
+    },
+    "switch": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/switch.tsx": "sha256-fOijyUAq3AQ08dys+FbnrOZL07U2gTwR8sSOvF/b8Zo="
+      }
+    },
+    "toast": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/toast.tsx": "sha256-81xKKt2/atWX94jEFyDu5yXjUrE+0ZFmPWL+M3nzE9U="
+      }
+    },
+    "tooltip": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "kbd"
+      ],
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/tooltip.tsx": "sha256-UGiBjJzo8ZshUJmQsmRnRhSZSr1zamSWlmVI8/pjFEU="
+      }
+    }
+  }
+}

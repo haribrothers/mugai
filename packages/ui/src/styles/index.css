@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@mugai/config/tailwind.css";
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./kolam.css";
+@import "./base.css";
+@import "./frame.css";
+@import "./marks.css";
+@import "./shell.css";
+@import "./motion.css";
+@import "./work.css";
+@import "./canvas.css";
+@import "./page.css";
+@source "..";

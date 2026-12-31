@@ -1,0 +1,37 @@
+/* How Kolam's parts move and measure, in the names that they read. The colours, corners, times and layers are tokens. */
+:root {
+  --control-h: 32px;
+  --radius-chip: var(--radius-badge);
+
+  --dialog-enter-scale: 0.98;
+  --dialog-enter-y: 0px;
+  --overlay-enter-scale: 0.94;
+  --overlay-enter-y: 4px;
+  --sheet-enter-distance: 100%;
+  --toast-enter-y: 8px;
+  --toast-timer-size: 2px;
+  --tooltip-warm-window: 600ms;
+
+  /* Nothing grows, sinks or lifts when it is pressed. */
+  --press-scale: 1;
+  --indicator-duration: var(--duration-base);
+  --indicator-ease: var(--ease-standard);
+  --indicator-stretch: 0.4;
+  --indicator-lead: 0.35;
+  --indicator-squash: 1px;
+  --highlight-glide-duration: var(--duration-fast);
+  --expand-duration: var(--duration-base);
+  --check-draw-duration: var(--duration-fast);
+  --switch-thumb-stretch: 1;
+  --slider-overdrag: 0px;
+  --slider-wake-opacity: 0;
+  --avatar-spread: 0px;
+
+  /* Stiffness and damping, read by code. */
+  --spring-snappy: 500 32;
+  --spring-gentle: 260 30;
+  --spring-bouncy: 400 18;
+}
+[data-style="studio"] {
+  --control-h: 38px;
+}

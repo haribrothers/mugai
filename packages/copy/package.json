@@ -1,0 +1,19 @@
+{
+  "name": "@mugai/copy",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./app": "./src/app.ts",
+    "./parts": "./src/parts.ts",
+    "./errors.json": "./src/errors.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

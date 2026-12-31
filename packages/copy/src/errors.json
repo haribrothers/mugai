@@ -1,0 +1,58 @@
+{
+  "E_INVALID": { "title": "That can't be used here.", "way": "Check what is marked and try again." },
+  "E_NOT_FOUND": {
+    "title": "This isn't here.",
+    "way": "It may have been moved to the trash, or it isn't shared with you."
+  },
+  "E_FORBIDDEN": {
+    "title": "You can look at this, but not change it.",
+    "way": "Ask somebody who looks after it for access."
+  },
+  "E_SIGNED_OUT": {
+    "title": "You are signed out.",
+    "way": "Sign in again to go on. Nothing you wrote is lost."
+  },
+  "E_WRONG_CODE": { "title": "That isn't it.", "way": "Look at it once more and type it again." },
+  "E_FRESH": { "title": "Show that it's you.", "way": "This needs your password or a passkey again." },
+  "E_WAIT": { "title": "That was too many tries.", "way": "Wait a little and try again." },
+  "E_EXPIRED": { "title": "This has ended.", "way": "Ask for a new one." },
+  "E_LOCKED": { "title": "It is locked.", "way": "Unlock it first." },
+  "E_CHANGED": {
+    "title": "Somebody changed this in the meantime.",
+    "way": "Look at the new version, then make your change again."
+  },
+  "E_LOOP": { "title": "It can't go inside itself.", "way": "Pick another place." },
+  "E_IN_USE": { "title": "This is already taken.", "way": "Pick another one." },
+  "E_FULL": { "title": "There is no room left.", "way": "Make some room, then try again." },
+  "E_OFFLINE": { "title": "There is no connection.", "way": "Try again when you are online." },
+  "E_OUTSIDE": { "title": "The other service didn't answer.", "way": "Try again in a few minutes." },
+  "E_LIMIT": {
+    "title": "There are none left.",
+    "way": "Raise the limit in Settings, or wait until it starts again."
+  },
+  "E_ASK_FIRST": {
+    "title": "Somebody has to agree to this first.",
+    "way": "Look at what would happen, then say yes or no."
+  },
+  "E_NEEDS_SYSTEM": {
+    "title": "Your system doesn't allow this yet.",
+    "way": "Allow it in the system's settings, then try again."
+  },
+  "E_UNAVAILABLE": {
+    "title": "This doesn't work on this device.",
+    "way": "Open Mugai on another device to do it."
+  },
+  "E_OLD_APP": {
+    "title": "This version of Mugai is too old for the server.",
+    "way": "Update Mugai to go on."
+  },
+  "E_NEWER_DATA": { "title": "A newer version of Mugai wrote this.", "way": "Update Mugai to open it." },
+  "E_DAMAGED": {
+    "title": "This can't be read.",
+    "way": "Try another copy, or bring one back from a backup."
+  },
+  "E_BROKEN": {
+    "title": "Something in Mugai broke.",
+    "way": "Try again. If it happens again, send the report."
+  }
+}

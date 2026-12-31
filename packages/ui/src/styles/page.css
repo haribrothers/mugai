@@ -1,0 +1,264 @@
+/* The words of a page. Sizes follow the size of its text. */
+.pg-doc {
+  font-size: var(--size-read);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  caret-color: var(--accent);
+}
+.pg-doc > * {
+  margin-block: 0.2em;
+}
+.pg-p {
+  margin-block: 0.35em;
+}
+.pg-table .pg-p {
+  margin: 0;
+}
+.pg-doc :is(h1, h2, h3) {
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.pg-doc h1 {
+  font-size: 1.75em;
+  margin: 1.3em 0 0.3em;
+}
+.pg-doc h2 {
+  font-size: 1.375em;
+  margin: 1.35em 0 0.3em;
+}
+.pg-doc h3 {
+  font-size: 1.0625em;
+  margin: 1.2em 0 0.2em;
+}
+.pg-doc > :first-child {
+  margin-top: 0;
+}
+.pg-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+.pg-list {
+  margin-block: 0.35em;
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.pg-list .pg-list {
+  list-style: circle;
+}
+ol.pg-list,
+.pg-list ol.pg-list {
+  list-style: decimal;
+}
+.pg-list > li::marker {
+  color: var(--muted-foreground);
+}
+.pg-doc li > .pg-p {
+  margin-block: 0.12em;
+}
+.pg-todos {
+  margin-block: 0.35em;
+}
+.pg-todos > li {
+  display: flex;
+  gap: 0.6em;
+}
+.pg-todos > li > label {
+  position: relative;
+  flex: none;
+  margin-top: 0.58em;
+  line-height: 1;
+}
+@media (pointer: coarse) {
+  .pg-todos > li > label::before {
+    position: absolute;
+    inset: -14px;
+    content: "";
+  }
+}
+/* The control is 24 wide for the pointer, and the box in it 16. */
+.pg-todos input {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  place-items: center;
+  appearance: none;
+  border-radius: var(--radius-control);
+}
+.pg-todos input::before,
+.pg-todos input::after {
+  grid-area: 1 / 1;
+  content: "";
+}
+.pg-todos input::before {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--input-hover);
+  border-radius: var(--radius-mark);
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+}
+.pg-todos input:checked::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.pg-todos input:checked::after {
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border: solid var(--accent-foreground);
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+}
+.pg-todos > li[data-done] > div > .pg-p {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+  text-decoration-color: var(--faint-foreground);
+}
+.pg-doc blockquote {
+  position: relative;
+  margin: 0.9em 0;
+  padding-left: 1.6em;
+  font-size: 1.06em;
+  font-style: italic;
+}
+.pg-doc blockquote::before {
+  position: absolute;
+  top: -0.12em;
+  left: 0;
+  color: var(--marigold);
+  font-size: 2em;
+  font-style: normal;
+  line-height: 1;
+  content: "“" / "";
+}
+.pg-code {
+  padding: 0.12em 0.36em;
+  border-radius: var(--radius-mark);
+  background: var(--code);
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+}
+.pg-doc hr {
+  height: 1px;
+  margin: 1.6em 0;
+  border: 0;
+  background: var(--border);
+}
+.pg-mark {
+  padding: 0.05em 0.25em;
+  border-radius: var(--radius-mark);
+  color: inherit;
+}
+.pg-tone {
+  padding: 0.3em 0.7em;
+  border-radius: var(--radius-control);
+}
+.pg-table {
+  margin: 0.8em 0;
+  overflow-x: auto;
+}
+.pg-table table {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.94em;
+}
+.pg-table :is(th, td) {
+  min-width: 70px;
+  padding: 0.45em 0.75em;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.pg-table tr > :last-child {
+  border-right: 0;
+}
+.pg-table tr:last-child > * {
+  border-bottom: 0;
+}
+.pg-table th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.pg-toggle {
+  display: flex;
+  gap: 0.35em;
+  margin: 0.4em 0;
+}
+.pg-toggle > button {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0.1em -1px 0;
+  place-items: center;
+  border-radius: var(--radius-mark);
+  color: var(--muted-foreground);
+}
+.pg-toggle > button:hover {
+  background: var(--hover);
+}
+.pg-toggle > button::before {
+  border-block: 4.5px solid transparent;
+  border-left: 6px solid currentColor;
+  transition: rotate var(--duration-base) var(--ease-standard);
+  content: "";
+}
+.pg-toggle > button[aria-expanded="true"]::before {
+  rotate: 90deg;
+}
+@media (pointer: coarse) {
+  .pg-toggle > button::after {
+    position: absolute;
+    inset: -10px -11px;
+    content: "";
+  }
+}
+.pg-columns {
+  display: flex;
+  gap: 2em;
+  margin: 0.6em 0;
+}
+.pg-columns > div {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-control);
+}
+.pg-doc[contenteditable="true"] .pg-columns:hover > div {
+  box-shadow:
+    0 0 0 6px transparent,
+    0 0 0 7px var(--border);
+}
+/* What sits in a box starts and ends at the padding of that box. */
+.pg-tight > :first-child {
+  margin-top: 0;
+}
+.pg-tight > :last-child {
+  margin-bottom: 0;
+}
+.pg-doc [data-placeholder]::before {
+  float: left;
+  height: 0;
+  color: var(--placeholder);
+  pointer-events: none;
+  content: attr(data-placeholder);
+}
+/* The words of code are drawn behind the field that they are typed in. */
+.pg-field {
+  color: var(--foreground);
+  caret-color: var(--accent);
+  white-space: pre;
+  -webkit-text-fill-color: transparent;
+}

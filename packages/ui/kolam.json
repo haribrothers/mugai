@@ -1,0 +1,13 @@
+{
+  "$schema": "https://kolamui.com/schema.json",
+  "kolam": "0.2.1",
+  "style": "flat",
+  "primitives": "base-ui",
+  "theme": "kolam",
+  "iconLibrary": "lucide",
+  "density": "compact",
+  "rsc": false,
+  "tailwind": { "css": "src/styles/kolam.css" },
+  "aliases": { "ui": "#ui", "lib": "#lib" },
+  "ai": false
+}

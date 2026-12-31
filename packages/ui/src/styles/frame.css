@@ -1,0 +1,74 @@
+/* On a dark frame the same parts read the frame's colours, so a list or a button looks right on either ground. A side bar stands on the frame in Studio only, a phone's bars in Night garden too. */
+.on-frame,
+[data-style="studio"] .on-side,
+[data-style="studio"] .on-bar,
+[data-style="night"] .on-bar {
+  --foreground: var(--frame-foreground);
+  --muted-foreground: var(--frame-muted);
+  --faint-foreground: color-mix(in oklab, var(--frame-muted) 78%, var(--frame));
+  --placeholder: var(--frame-muted);
+  --hover: var(--frame-hover);
+  --muted-hover: color-mix(in oklab, var(--frame-foreground) 14%, var(--frame));
+  --nav-active: color-mix(in oklab, var(--frame-foreground) 15%, var(--frame));
+  --muted: var(--frame-hover);
+  --border: color-mix(in oklab, var(--frame-foreground) 16%, var(--frame));
+  --input: color-mix(in oklab, var(--frame-foreground) 26%, var(--frame));
+  --surface: color-mix(in oklab, var(--frame-foreground) 8%, var(--frame));
+  --sidebar: var(--frame);
+  --ring: var(--marigold);
+  --marigold-subtle: color-mix(in oklab, var(--marigold) 26%, var(--frame));
+  --marigold-text: #fbd48c;
+  --accent-text: var(--frame-foreground);
+  --scrollbar-thumb: color-mix(in oklab, var(--frame-foreground) 28%, transparent);
+  color: var(--frame-foreground);
+
+  /* Kinds, paints and folders: the light ink of each hue, in both modes. */
+  --obj-page-ink: #a9e0c1;
+  --obj-canvas-ink: #b0d2f7;
+  --obj-pad-ink: #f5bfd4;
+  --obj-issue-ink: #fcd287;
+  --obj-table-ink: #d3c7f7;
+  --obj-secret-ink: #cbd8d0;
+  --obj-runbook-ink: #a0e2de;
+  --obj-voice-ink: #fbc5a4;
+  --obj-file-ink: #dbe4ae;
+  --obj-cards-ink: #ecc6f2;
+  --cv-grey-line: #a9b9b0;
+  --cv-green-line: #7fcba4;
+  --cv-marigold-line: #f2b548;
+  --cv-blue-line: #92bdf0;
+  --cv-teal-line: #74c9c4;
+  --cv-violet-line: #b9a8ee;
+  --cv-pink-line: #eb9dbb;
+  --cv-red-line: #f09a86;
+  --fold-green: #7fcba4;
+  --fold-marigold: #f2b548;
+  --fold-blue: #8fbcec;
+  --fold-pink: #ea9db8;
+  --fold-violet: #b7a6ec;
+  --fold-grey: #a7b7ae;
+}
+[data-contrast="high"]:is([data-style="night"], [data-style="studio"]) {
+  --frame-foreground: #ffffff;
+  --frame-muted: #e0ebe5;
+}
+[data-contrast="high"][data-style="studio"] {
+  --frame-active: var(--background);
+}
+[data-contrast="high"] .on-frame,
+[data-contrast="high"][data-style="studio"] .on-side,
+[data-contrast="high"][data-style="studio"] .on-bar,
+[data-contrast="high"][data-style="night"] .on-bar {
+  --marigold-subtle: color-mix(in oklab, var(--marigold) 8%, var(--frame));
+  --marigold-text: #fff0cf;
+  --border: color-mix(in oklab, var(--frame-foreground) 45%, var(--frame));
+  --input: color-mix(in oklab, var(--frame-foreground) 62%, var(--frame));
+  --hover: color-mix(in oklab, var(--frame-foreground) 12%, var(--frame));
+}
+[data-contrast="high"][data-mode="light"] .on-frame,
+[data-contrast="high"][data-mode="light"][data-style="studio"] .on-side,
+[data-contrast="high"][data-mode="light"][data-style="studio"] .on-bar,
+[data-contrast="high"][data-mode="light"][data-style="night"] .on-bar {
+  --hover: color-mix(in oklab, var(--frame-foreground) 7%, var(--frame));
+  --nav-active: color-mix(in oklab, var(--frame-foreground) 12%, var(--frame));
+}
