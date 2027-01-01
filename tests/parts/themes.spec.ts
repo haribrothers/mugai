@@ -27,7 +27,11 @@ for (const part of parts)
         root.dataset.mode = dark ? "dark" : "light";
         if (highContrast) root.dataset.contrast = "high";
         else delete root.dataset.contrast;
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const drawn = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await drawn();
+        // A style brings its own font, and its words have to be measured in it.
+        await document.fonts.ready;
+        await drawn();
         await Promise.all(
           document
             .getAnimations()

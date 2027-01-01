@@ -20,7 +20,11 @@ for (const part of parts)
         await page.evaluate(async ({ style, dark }) => {
           document.documentElement.dataset.style = style;
           document.documentElement.dataset.mode = dark ? "dark" : "light";
-          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const drawn = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          await drawn();
+          // A style brings its own font. Until it is there, words have another width, and the picture would show them in another place than where they are measured.
+          await document.fonts.ready;
+          await drawn();
         }, themes[name]);
         const picture = await page.screenshot({ animations: "disabled", caret: "hide" });
         const { faint, read } = await page.evaluate(faintOnPicture, picture.toString("base64"));
