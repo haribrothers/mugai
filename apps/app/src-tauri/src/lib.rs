@@ -68,10 +68,32 @@ fn apple_phone_or_tablet() -> Platform {
     Platform::Iphone
 }
 
+/// The page keeps clear of the clock and the home bar itself. Left alone, the web view takes them off the page's
+/// height as well, and an empty strip stays below it.
+#[cfg(target_os = "ios")]
+fn fill_the_screen(app: &tauri::App) -> tauri::Result<()> {
+    use objc2::{msg_send, rc::Retained, runtime::NSObject};
+    use objc2_ui_kit::{UIScrollView, UIScrollViewContentInsetAdjustmentBehavior};
+    let Some(window) = app.get_webview_window("main") else {
+        return Ok(());
+    };
+    window.with_webview(|view| {
+        // SAFETY: Tauri hands over its living WKWebView, on the main thread, and every WKWebView has a scroll view.
+        #[expect(unsafe_code)]
+        let scroll: Retained<UIScrollView> = unsafe {
+            let view: &NSObject = &*view.inner().cast();
+            msg_send![view, scrollView]
+        };
+        scroll.setContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentBehavior::Never);
+    })
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run_app() {
     tauri::Builder::default()
         .setup(|app| {
+            #[cfg(target_os = "ios")]
+            fill_the_screen(app)?;
             let shell = Shell {
                 data: app.path().app_data_dir()?,
                 version: app.package_info().version.to_string(),

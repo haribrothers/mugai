@@ -27,7 +27,12 @@ tauri = { version = "2.13", features = [] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
 objc2 = "0.6"
-objc2-ui-kit = { version = "0.3", default-features = false, features = ["UIDevice", "UIResponder"] }
+objc2-ui-kit = { version = "0.3", default-features = false, features = [
+  "UIDevice",
+  "UIResponder",
+  "UIScrollView",
+  "UIView",
+] }
 
 # As in the workspace, but the entry point that phones need is made by Tauri with unsafe code.
 [lints.rust]
