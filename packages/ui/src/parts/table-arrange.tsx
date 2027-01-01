@@ -245,7 +245,8 @@ export function Held({ hold, name, column }: { hold: TableHold | null; name: str
       )}
       <span
         aria-hidden="true"
-        className="pointer-events-none fixed z-50 flex h-8 max-w-60 items-center gap-1.5 rounded-control border border-border bg-popover px-2.5 font-medium shadow-overlay"
+        data-float=""
+        className="pointer-events-none fixed z-50 flex h-8 max-w-60 items-center gap-1.5 rounded-control look-float px-2.5 font-medium"
         style={{ left: hold.x + 10, top: hold.y + 8 }}
       >
         {Icon && <Icon size={13} className="shrink-0 text-muted-foreground" />}

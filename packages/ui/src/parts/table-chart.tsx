@@ -121,7 +121,7 @@ export function TableChart({ points, choice, onChange, numbers, groups, write, n
           {says.plain}
         </PageTab>
       </div>
-      <figure ref={box} className="rounded-card border border-border bg-surface p-5 max-md:p-4">
+      <figure ref={box} className="look-card p-5 max-md:p-4">
         <figcaption className="mb-4 flex items-baseline gap-3">
           <span className="font-semibold">{title}</span>
           {how !== "average" && (
@@ -317,7 +317,8 @@ function Line({ points, most, width, title, text, on, onPoint }: LineProps) {
       </svg>
       {held && (
         <div
-          className="pointer-events-none absolute top-0 rounded-control border border-border bg-popover px-2.5 py-1.5 text-meta shadow-overlay"
+          data-float=""
+          className="pointer-events-none absolute top-0 rounded-control look-float px-2.5 py-1.5 text-meta"
           style={{ left: `clamp(0px, ${(x(at) / width) * 100}% + 10px, calc(100% - 130px))` }}
         >
           <span className="block text-muted-foreground">{held.name}</span>

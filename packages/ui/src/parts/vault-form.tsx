@@ -127,7 +127,7 @@ export function VaultForm({ fields, onChange, onShow, make }: VaultFormProps) {
         const field = { "aria-label": name, spellCheck: false, value } as const;
         return (
           <li key={f.id} className="flex items-start gap-1">
-            <div className="min-w-0 flex-1 rounded-control border border-input bg-surface px-3 py-1.5 transition-colors focus-within:border-ring">
+            <div className="min-w-0 flex-1 look-field px-3 py-1.5 transition-colors focus-within:border-ring">
               <div className="flex items-center gap-1.5 text-meta text-muted-foreground">
                 <Icon size={12} aria-hidden="true" />
                 <input

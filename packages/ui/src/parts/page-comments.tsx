@@ -97,7 +97,8 @@ export function PageComments({
         e.stopPropagation();
         onClose();
       }}
-      className={cn("flex h-full flex-col bg-background text-ui text-foreground", className)}
+      data-pane="sheet"
+      className={cn("flex h-full flex-col text-ui text-foreground", className)}
     >
       <header className="flex h-11 shrink-0 items-center gap-0.5 pr-2 pl-4">
         <h2 className="flex-1 font-semibold">{shared.comments}</h2>
@@ -117,7 +118,7 @@ export function PageComments({
         className="ring-in min-h-0 flex-1 space-y-1.5 overflow-y-auto border-t border-border p-2.5"
       >
         {draft !== undefined && !settled && (
-          <li className="mg-rise rounded-card border border-ring bg-surface p-3">
+          <li className="mg-rise look-card border-ring p-3">
             <Quote>{draft}</Quote>
             <div className="mt-2.5">
               <Say label={words.sayHere} onSay={(text) => onBegin?.(text)} onCancel={cancel} waiting />
@@ -140,8 +141,8 @@ export function PageComments({
               key={t.id}
               data-talk={t.id}
               className={cn(
-                "group/talk relative rounded-card border p-3 transition-colors duration-fast",
-                on ? "border-ring bg-surface" : "border-transparent hover:bg-hover",
+                "group/talk relative p-3 transition-colors duration-fast",
+                on ? "look-card border-ring" : "rounded-card border border-transparent hover:bg-hover",
               )}
             >
               <button
@@ -285,7 +286,7 @@ function Say({
     setText("");
   };
   return (
-    <div className="flex items-end gap-1 rounded-control border border-input bg-surface py-1 pr-1 pl-2.5 has-[textarea:focus-visible]:border-ring">
+    <div className="flex items-end gap-1 look-field py-1 pr-1 pl-2.5 has-[textarea:focus-visible]:border-ring">
       <textarea
         ref={field}
         rows={1}
@@ -339,7 +340,7 @@ function Fix({ text, onDone }: { text: string; onDone: (text: string) => void })
         e.preventDefault();
         e.currentTarget.blur();
       }}
-      className="relative z-10 mt-0.5 block [field-sizing:content] max-h-40 w-full resize-none rounded-control border border-input bg-surface px-2 py-1.5"
+      className="relative z-10 mt-0.5 block [field-sizing:content] max-h-40 w-full resize-none look-field px-2 py-1.5"
     />
   );
 }

@@ -1,6 +1,6 @@
 import { type Carrier, makeClient } from "@mugai/contract";
 import { parts } from "@mugai/copy";
-import { applyTheme, PartWordsProvider, Toaster } from "@mugai/ui";
+import { applyLook, applyTheme, PartWordsProvider, Toaster } from "@mugai/ui";
 import "@mugai/ui/styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -15,6 +15,7 @@ export function start(carry: Carrier, drawn?: () => void) {
   const strong = matchMedia("(prefers-contrast: more)");
   const theme = () => applyTheme({ style: "quiet", dark: dark.matches, highContrast: strong.matches });
   theme();
+  applyLook("flat");
   dark.addEventListener("change", theme);
   strong.addEventListener("change", theme);
 

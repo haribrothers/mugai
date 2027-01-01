@@ -119,7 +119,7 @@ export function CreateTiles(props: CreateTilesProps) {
               // A menu inside is drawn elsewhere, and closes itself with the same key.
               if (e.key === "Escape" && e.currentTarget.contains(e.target as Node)) close();
             }}
-            className="mt-3 rounded-card border border-border bg-surface-2 p-4"
+            className="mt-3 look-card bg-surface-2 p-4"
           >
             <div className="mb-3 flex h-7 items-center gap-2">
               <h2 className="font-semibold">{says.fresh(names[on])}</h2>
@@ -227,7 +227,7 @@ export function NameForm({ hint, button, onDone, disabled, children }: NameFormP
         onChange={(e) => setName(e.target.value)}
         aria-label={words.name}
         placeholder={hint}
-        className="h-10 min-w-52 flex-1 rounded-control border border-input bg-surface px-3 placeholder:text-placeholder"
+        className="h-10 min-w-52 flex-1 look-field px-3 placeholder:text-placeholder"
       />
       {children}
       <Button type="submit" disabled={disabled}>

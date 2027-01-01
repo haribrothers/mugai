@@ -139,7 +139,7 @@ export function StudyReview({ card, at, total, onAnswer, onLeave, end, soonest }
   }, [id]);
 
   return (
-    <div className="flex h-full flex-col bg-background">
+    <div data-pane="sheet" className="flex h-full flex-col">
       <div className="flex h-13 shrink-0 items-center gap-4 px-5 max-md:px-3">
         <IconButton label={says.stop} onClick={onLeave}>
           <X size={17} />
@@ -188,7 +188,7 @@ export function StudyReview({ card, at, total, onAnswer, onLeave, end, soonest }
               data-card=""
               aria-expanded={open}
               onClick={() => setOpen(!open)}
-              className="mg-rise relative flex min-h-[300px] w-full flex-col justify-center rounded-overlay border border-border bg-surface px-10 py-12 text-center shadow-xs transition-shadow hover:shadow-overlay max-md:min-h-[54dvh] max-md:px-6"
+              className="mg-rise relative flex min-h-[300px] w-full flex-col justify-center rounded-overlay look-card px-10 py-12 text-center transition-shadow hover:shadow-overlay max-md:min-h-[54dvh] max-md:px-6"
             >
               <span className="text-title leading-snug font-semibold text-balance">{card.front}</span>
               {open ? (
@@ -217,10 +217,10 @@ export function StudyReview({ card, at, total, onAnswer, onLeave, end, soonest }
                       type="button"
                       onClick={() => say(answer)}
                       className={cn(
-                        "flex h-16 flex-col items-center justify-center gap-0.5 rounded-card border transition-colors duration-fast active:scale-[0.98]",
+                        "flex h-16 flex-col items-center justify-center gap-0.5 transition-colors duration-fast active:scale-[0.98]",
                         main
-                          ? "border-primary bg-primary text-primary-foreground hover:bg-primary-hover"
-                          : "border-input bg-surface hover:border-input-hover hover:bg-hover",
+                          ? "rounded-card border border-primary bg-primary text-primary-foreground hover:bg-primary-hover"
+                          : "look-field rounded-card hover:border-input-hover hover:bg-hover",
                       )}
                     >
                       <span className="flex items-center gap-2 font-semibold">
@@ -283,7 +283,7 @@ function End({ end, total, onLeave }: { end: StudyEnd; total: number; onLeave: (
         {end.again.length > 0 && (
           <section>
             <h2 className="mb-2 font-semibold">{says.again}</h2>
-            <ul className="overflow-hidden rounded-card border border-border bg-surface">
+            <ul className="overflow-hidden look-card">
               {end.again.map((card) => (
                 <li
                   key={card.id}

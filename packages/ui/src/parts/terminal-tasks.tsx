@@ -32,7 +32,7 @@ export interface TerminalTasksProps {
 }
 const row = "group/row flex h-9 items-center gap-2.5 rounded-control px-2 hover:bg-hover";
 const field =
-  "h-8 min-w-0 rounded-control border border-input bg-surface px-2.5 outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none";
+  "h-8 min-w-0 look-field px-2.5 outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none";
 const quiet = "rounded-control px-2 text-left text-muted-foreground hover:text-foreground";
 
 /** What a project can run: its own commands, its runbooks, and the vault names they can use. */

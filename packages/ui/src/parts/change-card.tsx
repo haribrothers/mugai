@@ -109,8 +109,8 @@ export function ChangeCard(props: ChangeCardProps) {
     <section
       aria-label={head}
       className={cn(
-        "mg-rise overflow-hidden rounded-card border bg-surface text-ui",
-        state === "ask" ? "border-input" : "border-border",
+        "mg-rise overflow-hidden look-card text-ui",
+        state === "ask" && "border-input",
         className,
       )}
     >

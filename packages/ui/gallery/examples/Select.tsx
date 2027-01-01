@@ -7,7 +7,7 @@ export const css = `
 .fields { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-8); align-items: start; }
 .field { display: grid; gap: var(--space-1\\.5); }
 .field > b { font-weight: 500; }
-.panel { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); overflow: hidden; }
+.panel { overflow: hidden; }
 `;
 function Example() {
   const [may, setMay] = useState("read"),
@@ -51,7 +51,7 @@ function Example() {
       </div>
       <div>
         <p className="cap">In a settings list, all of one width</p>
-        <div className="panel">
+        <div className="panel look-card">
           <SettingsLine name="Lead" note="Answers for the project">
             <Select
               className="w-44"

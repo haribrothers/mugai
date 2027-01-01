@@ -232,8 +232,9 @@ export function CanvasTools({
       role="toolbar"
       aria-label={words.canvasTools}
       aria-orientation="vertical"
+      data-float=""
       className={cn(
-        "absolute top-[clamp(50%,340px,calc(100%-288px))] left-3 z-10 flex -translate-y-1/2 flex-col items-center rounded-overlay border border-border bg-popover p-1 text-ui shadow-overlay max-md:top-1/2",
+        "absolute top-[clamp(50%,340px,calc(100%-288px))] left-3 z-10 flex -translate-y-1/2 flex-col items-center look-float p-1 text-ui max-md:top-1/2",
         className,
       )}
     >
@@ -567,7 +568,7 @@ function DrawText({
         rows={8}
         spellCheck={false}
         aria-label={words.diagramText}
-        className="w-full resize-y rounded-control border border-input bg-surface p-2.5 font-mono text-mono"
+        className="w-full resize-y look-field p-2.5 font-mono text-mono"
       />
       {preview && (
         <div className="h-44 overflow-hidden rounded-control border border-border bg-canvas-ground">
@@ -586,8 +587,7 @@ function DrawText({
   );
 }
 
-const corner =
-  "absolute z-10 flex items-center rounded-overlay border border-border bg-popover p-0.5 text-ui shadow-overlay";
+const corner = "absolute z-10 flex items-center look-float p-0.5 text-ui";
 /** A bar in a corner of the canvas. */
 export function CanvasCorner({
   at,
@@ -604,7 +604,7 @@ export function CanvasCorner({
     "bottom-right": "right-3 bottom-3",
   }[at];
   return (
-    <div role="group" aria-label={label} className={cn(corner, place)}>
+    <div data-float="" role="group" aria-label={label} className={cn(corner, place)}>
       {children}
     </div>
   );

@@ -243,7 +243,7 @@ export function CanvasKanban({
                         e.currentTarget.value = "";
                       }
                     }}
-                    className="min-h-8 w-full rounded-control border border-input bg-surface px-2"
+                    className="min-h-8 w-full look-field px-2"
                   />
                 ) : (
                   <button

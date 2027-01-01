@@ -88,10 +88,7 @@ export function BlockMenu<T extends BlockChoice>({ items, command, field, onClos
 
   if (!items.length)
     return (
-      <div
-        role="status"
-        className="mg-pop w-64 rounded-overlay border border-border bg-popover p-3 text-meta text-muted-foreground shadow-overlay"
-      >
+      <div role="status" data-float="" className="mg-pop w-64 look-float p-3 text-meta text-muted-foreground">
         {words.noBlocks}
       </div>
     );
@@ -105,7 +102,8 @@ export function BlockMenu<T extends BlockChoice>({ items, command, field, onClos
       aria-activedescendant={field ? undefined : active}
       tabIndex={field ? -1 : 0}
       onKeyDown={field ? undefined : keys}
-      className="mg-pop max-h-[330px] w-[300px] overflow-y-auto rounded-overlay border border-border bg-popover p-1.5 text-ui text-foreground shadow-overlay"
+      data-float=""
+      className="mg-pop max-h-[330px] w-[300px] overflow-y-auto look-float p-1.5 text-ui text-foreground"
     >
       {groups.map((group) => (
         <div key={group} role="group" aria-label={group}>

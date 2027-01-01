@@ -36,7 +36,7 @@ import { folders, list, projects } from "../data";
 export const about = { group: "Actions", order: 5, height: 530, width: 640, floats: true } as const;
 
 export const css = `
-.panel { width: 340px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); overflow: hidden; }
+.panel { width: 340px; overflow: hidden; }
 .line { display: flex; align-items: center; gap: var(--space-2); height: 40px; padding-inline: var(--space-3); border-bottom: 1px solid var(--border); }
 .line:hover, .line.on { background: var(--hover); }
 .line > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -133,7 +133,7 @@ function Example() {
   return (
     <div ref={box}>
       <p className="cap">Right-click a project, a folder, a page or the empty space: each has its own menu</p>
-      <div className="panel">
+      <div className="panel look-card">
         <ContextMenu items={ofProject}>
           <div className="line">
             <Glyph icon={project.icon} size={18} />

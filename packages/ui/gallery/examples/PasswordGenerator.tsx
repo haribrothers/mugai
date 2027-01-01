@@ -15,7 +15,7 @@ export const css = `
 .two { display: grid; grid-template-columns: 380px 400px; gap: 60px; align-items: start; }
 .make { display: flex; align-items: center; gap: 8px; }
 .make > :first-child { flex: 1; }
-dl { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); font-size: 14px; }
+dl { margin: 0; font-size: 14px; }
 dl > div { padding: 10px 16px; border-top: 1px solid var(--border); }
 dl > div:first-child { border-top: 0; }
 dt { display: flex; justify-content: space-between; color: var(--muted-foreground); font-size: 13px; }
@@ -51,7 +51,7 @@ function Example() {
       </div>
       <div>
         <p className="cap">The other pieces an entry is made of</p>
-        <dl>
+        <dl className="look-card">
           <div>
             <dt>
               Password

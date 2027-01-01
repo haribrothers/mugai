@@ -268,7 +268,7 @@ function Standing({
   const { title, note } = words.states[state]({ place, here, last, waiting: count });
   const held = count > 0 && state !== "ok" && state !== "busy";
   return (
-    <section aria-label={words.title} className="rounded-card border border-border bg-surface">
+    <section aria-label={words.title} className="look-card">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-5 max-md:p-4">
         <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", tones[tone])}>
           <Icon

@@ -97,7 +97,7 @@
 /* The ground of the sidebar and of a phone's two bars. frame.css says in which styles that is the frame. */
 .on-side,
 .on-bar {
-  background: var(--sidebar);
+  background: color-mix(in oklab, var(--sidebar) var(--pane-side, 100%), transparent);
 }
 
 /* Open items as tabs: 28 tall with a hairline in Quiet, 32 and filled in Night garden. In Studio the open one is a piece of the page itself, so it takes the page's colours from outside the frame. */
@@ -149,10 +149,14 @@
 .phone-bars {
   --make: var(--primary);
   --make-ink: var(--primary-foreground);
-  background: var(--sidebar);
+  background: color-mix(in oklab, var(--sidebar) var(--pane-side, 100%), transparent);
 }
 .on-bar {
   --here: var(--accent-text);
+}
+/* The ground is there already. */
+.phone-bars .on-bar {
+  background: none;
 }
 .phone-page {
   border-block: 1px solid var(--border);
@@ -160,7 +164,7 @@
 :is([data-style="night"], [data-style="studio"]) .phone-bars {
   --make: var(--marigold);
   --make-ink: var(--marigold-foreground);
-  background: var(--frame);
+  background: color-mix(in oklab, var(--frame) var(--pane-frame, 100%), transparent);
 }
 :is([data-style="night"], [data-style="studio"]) .on-bar {
   --here: var(--marigold-text);
@@ -248,9 +252,10 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--surface);
+  border: 1px solid var(--card-border-color, var(--border));
+  border-radius: var(--card-radius, var(--radius-card));
+  background: var(--card-bg, var(--surface));
+  box-shadow: var(--card-shadow, none);
 }
 [data-style="night"] :is(.create-tile, .create-more) {
   border-radius: var(--radius-overlay);
@@ -370,9 +375,6 @@
   grid-auto-rows: 280px;
   gap: 16px;
 }
-.home-card {
-  border: 1px solid var(--border);
-}
 .home-card-in {
   padding: 20px;
 }
@@ -394,7 +396,7 @@
 }
 [data-style="studio"] .home-card,
 .home-card.is-sticky {
-  border: 0;
+  border-width: 0;
 }
 [data-style="studio"] .home-icon {
   width: 24px;

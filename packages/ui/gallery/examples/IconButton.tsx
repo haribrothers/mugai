@@ -6,7 +6,7 @@ import { items } from "../data";
 export const about = { group: "Actions", order: 2, height: 220, width: 620 } as const;
 
 export const css = `
-.bar { display: flex; align-items: center; gap: var(--space-1); max-width: 520px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--space-1); max-width: 520px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); }
 .bar > strong { flex: 1; min-width: 0; margin-left: var(--space-1); font-weight: 500; }
 .set { display: flex; gap: var(--space-1); }
 .state { display: grid; justify-items: center; gap: var(--space-1); min-width: 88px; font-size: 12px; color: var(--muted-foreground); }
@@ -18,7 +18,7 @@ function Example() {
     <div className="col">
       <div>
         <p className="cap">Beside a title. Point at one, or press Tab, to read its name</p>
-        <div className="bar">
+        <div className="bar look-card">
           <ItemMark item={page} size={18} />
           <strong>{page.name}</strong>
           <IconButton label={pinned ? "Unpin" : "Pin"} active={pinned} onClick={() => setPinned(!pinned)}>

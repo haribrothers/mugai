@@ -44,7 +44,7 @@ export function MailField({ value, onChange, label, taken, autoFocus }: MailFiel
       {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: only makes the room around the field a bigger target for it */}
       <div
         onClick={(e) => e.target === e.currentTarget && field.current?.focus()}
-        className="flex min-h-20 cursor-text flex-wrap content-start gap-1.5 rounded-control border border-input bg-surface p-2 has-[input:focus-visible]:border-ring has-[input:focus-visible]:shadow-focus-halo"
+        className="flex min-h-20 cursor-text flex-wrap content-start gap-1.5 look-field p-2 has-[input:focus-visible]:border-ring has-[input:focus-visible]:shadow-focus-halo"
       >
         {value.map((mail) => (
           <span

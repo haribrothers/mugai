@@ -109,9 +109,9 @@ export function CodeInput({ value, onChange, onDone, label, bad, note, disabled 
             <span
               key={i}
               className={cn(
-                "grid h-14 w-11 place-items-center rounded-control border bg-surface font-mono text-title tabular-nums transition-[border-color,box-shadow] duration-fast @max-[312px]:w-9",
+                "grid h-14 w-11 place-items-center look-field font-mono text-title tabular-nums transition-[border-color,box-shadow] duration-fast @max-[312px]:w-9",
                 i === 3 && "ml-2",
-                bad ? "border-danger" : "border-input",
+                bad && "border-danger",
                 on && i === Math.min(value.length, 5) && "border-ring ring-2 ring-ring",
               )}
             >

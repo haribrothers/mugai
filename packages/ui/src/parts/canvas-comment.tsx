@@ -96,7 +96,8 @@ export function CanvasComment({
             e.stopPropagation();
             close();
           }}
-          className="mg-pop absolute top-0 left-10 w-64 cursor-default rounded-overlay border border-border bg-popover p-3 text-ui shadow-overlay"
+          data-float=""
+          className="mg-pop absolute top-0 left-10 w-64 cursor-default look-float p-3 text-ui"
         >
           <div className="grid max-h-56 gap-2.5 overflow-y-auto">
             {messages.map((m, i) => (
@@ -140,7 +141,7 @@ export function CanvasComment({
                 onChange={(e) => setText(e.target.value)}
                 placeholder={messages.length ? words.reply : words.sayHere}
                 aria-label={messages.length ? words.reply : words.sayHere}
-                className="h-8 w-full rounded-control border border-input bg-surface px-2.5 placeholder:text-muted-foreground"
+                className="h-8 w-full look-field px-2.5 placeholder:text-muted-foreground"
               />
             </form>
           )}
@@ -238,10 +239,8 @@ export function CanvasComments({
         e.stopPropagation();
         onClose();
       }}
-      className={cn(
-        "mg-pop flex w-[320px] flex-col overflow-hidden rounded-overlay border border-border bg-popover text-ui shadow-overlay",
-        className,
-      )}
+      data-float=""
+      className={cn("mg-pop flex w-[320px] flex-col overflow-hidden look-float text-ui", className)}
     >
       <header className="flex items-center gap-0.5 pt-2.5 pr-2 pb-1.5 pl-3.5">
         <h2 className="flex-1 font-semibold">{words.comments}</h2>
@@ -346,7 +345,7 @@ export function CanvasComments({
             rows={1}
             placeholder={words.commentAll}
             aria-label={words.commentAll}
-            className="block [field-sizing:content] max-h-28 min-h-9 w-full resize-none rounded-control border border-input bg-surface px-2.5 py-2 placeholder:text-muted-foreground"
+            className="block [field-sizing:content] max-h-28 min-h-9 w-full resize-none look-field px-2.5 py-2 placeholder:text-muted-foreground"
           />
         </form>
       )}

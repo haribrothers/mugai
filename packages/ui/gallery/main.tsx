@@ -1,7 +1,19 @@
 import { parts } from "@mugai/copy";
 import { type ComponentType, StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { applyTheme, Button, PartWordsProvider, Toaster } from "../src";
+import {
+  applyLook,
+  applyTheme,
+  Button,
+  type LookId,
+  lookIds,
+  type MotionId,
+  motionIds,
+  motionOf,
+  PartWordsProvider,
+  Toaster,
+} from "../src";
+import { strongGround } from "./strong-ground";
 import { type ThemeName, themeNames, themes } from "./themes";
 import "../src/styles/index.css";
 import "./gallery.css";
@@ -28,6 +40,8 @@ const asked = new URLSearchParams(location.search);
 const askedTheme = asked.get("theme") as ThemeName | null;
 const firstTheme: ThemeName = askedTheme && askedTheme in themes ? askedTheme : "quiet-light";
 const part = asked.get("part");
+const firstLook: LookId = asked.get("look") === "glass" ? "glass" : "flat";
+const firstMotion = motionIds.find((id) => id === asked.get("motion")) ?? motionOf[firstLook];
 
 /** Alone, the way a test or a picture needs it. */
 function Bare({ name }: { name: string }) {
@@ -41,14 +55,40 @@ function Bare({ name }: { name: string }) {
   const Shown = example.default;
   return (
     <main className="example">
+      <div data-pane="sheet" className="fixed inset-0 -z-10" />
       {example.css && <style>{example.css}</style>}
       <Shown />
     </main>
   );
 }
 
+function Choice<Id extends string>(props: {
+  name: string;
+  all: readonly Id[];
+  now: Id;
+  onPick: (id: Id) => void;
+}) {
+  return (
+    <fieldset className="themes" aria-label={props.name}>
+      {props.all.map((id) => (
+        <Button
+          key={id}
+          size="sm"
+          variant={id === props.now ? "default" : "secondary"}
+          aria-pressed={id === props.now}
+          onClick={() => props.onPick(id)}
+        >
+          {id}
+        </Button>
+      ))}
+    </fieldset>
+  );
+}
+
 function Overview() {
   const [theme, setTheme] = useState(firstTheme);
+  const [look, setLook] = useState(firstLook);
+  const [motion, setMotion] = useState<MotionId>(firstMotion);
   const [name, setName] = useState(() => location.hash.slice(1) || "Button");
   useEffect(() => applyTheme(themes[theme]), [theme]);
   useEffect(() => {
@@ -72,23 +112,21 @@ function Overview() {
         ))}
       </nav>
       <main>
-        <fieldset className="themes" aria-label="Theme">
-          {themeNames.map((id) => (
-            <Button
-              key={id}
-              size="sm"
-              variant={id === theme ? "default" : "secondary"}
-              aria-pressed={id === theme}
-              onClick={() => setTheme(id)}
-            >
-              {id}
-            </Button>
-          ))}
-        </fieldset>
+        <Choice name="Theme" all={themeNames} now={theme} onPick={setTheme} />
+        <Choice
+          name="Look"
+          all={lookIds}
+          now={look}
+          onPick={(id) => {
+            setLook(id);
+            setMotion(motionOf[id]);
+          }}
+        />
+        <Choice name="Movement" all={motionIds} now={motion} onPick={setMotion} />
         <iframe
-          key={`${name} ${theme}`}
+          key={`${name} ${theme} ${look} ${motion}`}
           title={name}
-          src={`?part=${name}&theme=${theme}`}
+          src={`?part=${name}&theme=${theme}&look=${look}&motion=${motion}`}
           style={{ width: about?.width ?? 760, height: about?.height ?? 480 }}
         />
       </main>
@@ -109,6 +147,8 @@ if (part) {
 }
 
 applyTheme(themes[firstTheme]);
+applyLook(firstLook, firstMotion);
+if (asked.get("ground") === "strong") strongGround();
 const root = document.getElementById("root");
 if (root)
   createRoot(root).render(

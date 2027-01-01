@@ -51,10 +51,7 @@ export function StepIdeas({ state, ideas = [], error, from, sample, onAsk, onAdd
       </button>
     );
   return (
-    <section
-      aria-label={says.title}
-      className="mg-rise mt-2 rounded-card border border-border bg-surface p-3.5 text-ui"
-    >
+    <section aria-label={says.title} className="mg-rise mt-2 look-card p-3.5 text-ui">
       <div className="mb-1.5 flex items-center gap-2">
         <Sparkles size={15} className="text-accent-text" aria-hidden="true" />
         <h3 className="flex-1 font-medium">{says.title}</h3>

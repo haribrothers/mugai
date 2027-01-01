@@ -6,7 +6,7 @@ export const about = { group: "Actions", order: 3, height: 300, width: 620 } as 
 
 export const css = `
 .word { display: flex; align-items: center; gap: var(--space-1\\.5); }
-.narrow { width: 292px; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.narrow { width: 292px; padding: var(--space-3); }
 `;
 const word = (icon: ReactNode, name: string) => (
   <span className="word">
@@ -60,7 +60,7 @@ function Example() {
       </div>
       <div>
         <p className="cap">As wide as the panel it is in</p>
-        <div className="narrow">
+        <div className="narrow look-card">
           <SegmentedControl
             size="sm"
             fullWidth

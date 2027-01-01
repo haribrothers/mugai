@@ -18,7 +18,7 @@ export function Select({ value, onChange, options, label, disabled, className }:
   return (
     <span
       className={cn(
-        "relative inline-flex h-8 min-w-36 shrink-0 items-center rounded-control border border-input bg-surface transition-colors hover:border-input-hover has-focus-visible:border-ring has-focus-visible:shadow-focus-halo has-disabled:pointer-events-none has-disabled:opacity-(--opacity-disabled) pointer-coarse:h-touch-min",
+        "relative inline-flex h-8 min-w-36 shrink-0 items-center look-field transition-colors hover:border-input-hover has-focus-visible:border-ring has-focus-visible:shadow-focus-halo has-disabled:pointer-events-none has-disabled:opacity-(--opacity-disabled) pointer-coarse:h-touch-min",
         className,
       )}
     >

@@ -5,7 +5,7 @@ export const about = { group: "Inputs", order: 4, height: 280 } as const;
 
 export const css = `
 .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
-.panel { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.panel { overflow: hidden; }
 .small { display: flex; align-items: center; justify-content: space-between; height: 32px; }
 `;
 function Example() {
@@ -25,7 +25,7 @@ function Example() {
     <div className="two">
       <div className="col">
         <span className="cap">On a settings line, which gives it its name</span>
-        <div className="panel">
+        <div className="panel look-card">
           <SettingsLine name="Use cycles">
             <Switch aria-label="Use cycles" {...at("cycles")} />
           </SettingsLine>

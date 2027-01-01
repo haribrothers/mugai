@@ -234,7 +234,7 @@ export function Timeline({ lanes, zoom, onMove, side = 240, tall = 40, label, em
       aria-label={label}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the days scroll sideways, and the keyboard has to reach them
       tabIndex={0}
-      className="ring-in relative h-full overflow-auto rounded-card border border-border bg-surface"
+      className="ring-in relative h-full overflow-auto look-card"
     >
       <div className="relative" style={{ width: side + days * day }}>
         <div className="sticky top-0 z-20 flex h-13 border-b border-border bg-surface">
@@ -319,7 +319,7 @@ export function Timeline({ lanes, zoom, onMove, side = 240, tall = 40, label, em
                     <button
                       type="button"
                       onClick={() => onMove(bar.id, isoDay(0), isoDay(6))}
-                      className="absolute top-1/2 h-7 -translate-y-1/2 rounded-badge border border-dashed border-input bg-surface px-2.5 text-meta text-muted-foreground hover:bg-hover hover:text-foreground"
+                      className="absolute top-1/2 h-7 -translate-y-1/2 rounded-badge look-field border-dashed px-2.5 text-meta text-muted-foreground hover:bg-hover hover:text-foreground"
                       style={{ left: today + 8 }}
                     >
                       {words.timeline.week}

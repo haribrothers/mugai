@@ -21,7 +21,6 @@ body,
 }
 body {
   margin: 0;
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--ui);
@@ -62,7 +61,7 @@ button:disabled {
     outline-offset: -2px;
   }
   /* Rows without corners of their own take those of the card around them, so the card doesn't cut the outline's corners off. */
-  :where(.rounded-card[class*="overflow-"]) :where(button, a, [tabindex]):focus-visible {
+  :where(:is(.rounded-card, .look-card)[class*="overflow-"]) :where(button, a, [tabindex]):focus-visible {
     border-radius: calc(var(--radius-card) - 1px);
   }
   /* Room for the outline when something is scrolled into view with the keyboard. */
@@ -128,6 +127,7 @@ button:disabled {
 [data-mode="dark"]
   :is(
     .bg-popover,
+    .look-float,
     [data-slot="dropdown-menu-popup"],
     [data-slot="dropdown-menu-sub-popup"],
     [data-slot="context-menu-popup"],
@@ -144,7 +144,8 @@ button:disabled {
 }
 
 /* Studio tells a card from the page by its colour alone. In high contrast both are white, so it gets a line. */
-[data-contrast="high"][data-style="studio"] .rounded-card.bg-surface {
+[data-contrast="high"][data-style="studio"]
+  :is(.rounded-card.bg-surface, .look-card:not(.is-sticky, .rounded-control, .rounded-badge)) {
   box-shadow: inset 0 0 0 1px var(--border);
 }
 

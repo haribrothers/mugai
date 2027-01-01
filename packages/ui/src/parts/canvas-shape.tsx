@@ -91,7 +91,7 @@ export function CanvasShape({
       : `var(--cv-${fill})`;
   const base = below ? "var(--foreground)" : `var(--cv-${fill}-ink)`;
   return (
-    <div className="relative" data-look={sketch ? "sketch" : "clean"} style={{ width: w, height: h }}>
+    <div className="relative" data-drawn={sketch ? "sketch" : "clean"} style={{ width: w, height: h }}>
       <svg
         className={cn("absolute inset-0 overflow-visible", picked && "cv-shape-on")}
         width={w}

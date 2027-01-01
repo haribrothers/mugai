@@ -185,7 +185,7 @@ export function SelectionBar({ picked, acts, hidden, canvas = "clean" }: Selecti
   const patch = acts.patchAll;
   if (picked.every((x) => x.locked))
     return (
-      <div className={canvasBar} role="toolbar" aria-label={words.selection}>
+      <div data-float="" className={canvasBar} role="toolbar" aria-label={words.selection}>
         <BarButton label={words.unlock} onClick={() => acts.lock(false)}>
           <LockOpen size={15} aria-hidden="true" />
           {words.unlock}
@@ -193,7 +193,7 @@ export function SelectionBar({ picked, acts, hidden, canvas = "clean" }: Selecti
       </div>
     );
   return (
-    <div className={canvasBar} role="toolbar" aria-label={words.selection}>
+    <div data-float="" className={canvasBar} role="toolbar" aria-label={words.selection}>
       {only("sticky") && (
         <Swatches
           label={words.paper}
@@ -677,7 +677,7 @@ function Measure({
         onFocus={(e) => e.currentTarget.select()}
         onBlur={done}
         onKeyDown={keys}
-        className="h-8 w-20 rounded-control border border-input bg-surface px-2 text-right tabular-nums"
+        className="h-8 w-20 look-field px-2 text-right tabular-nums"
       />
     </label>
   );

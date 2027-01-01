@@ -171,7 +171,7 @@ function Ghost({ store }: { store: Store }) {
         {many && (
           <span className="absolute inset-0 translate-x-1 translate-y-1 rounded-control border border-border bg-popover" />
         )}
-        <div className="relative rounded-control border border-border bg-popover px-2.5 py-1.5 shadow-overlay">
+        <div data-float="" className="relative rounded-control look-float px-2.5 py-1.5">
           <div className="flex items-center gap-2" aria-hidden="true">
             {mark}
             <span className="truncate font-medium">{many ? words.many(now.ids.length) : name}</span>

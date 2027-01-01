@@ -367,7 +367,7 @@ export function LineBar({ lines, canvas = "clean", onChange, onResize, onLabel, 
     );
   };
   return (
-    <div className={canvasBar} role="toolbar" aria-label={words.lines(lines.length)}>
+    <div data-float="" className={canvasBar} role="toolbar" aria-label={words.lines(lines.length)}>
       {many && (
         <span className="px-2 whitespace-nowrap text-muted-foreground">{words.lines(lines.length)}</span>
       )}

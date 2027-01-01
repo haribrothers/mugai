@@ -85,7 +85,7 @@ export function AskBox(props: AskBoxProps) {
           e.preventDefault();
           ask();
         }}
-        className="rounded-overlay border border-input bg-surface transition-[border-color,box-shadow] duration-fast has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:shadow-focus-halo"
+        className="rounded-overlay look-field transition-[border-color,box-shadow] duration-fast has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:shadow-focus-halo"
       >
         {(chips.length > 0 || closed) && (
           <ul aria-label={words.along} className="flex flex-wrap gap-1 px-2.5 pt-2.5">

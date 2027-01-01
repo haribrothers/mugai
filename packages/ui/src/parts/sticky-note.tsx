@@ -34,7 +34,7 @@ export function StickyNote({
   return (
     <div
       data-inks="light"
-      data-look={sketch ? "sketch" : "clean"}
+      data-drawn={sketch ? "sketch" : "clean"}
       className={cn("cv-paper flex flex-col rounded-tick p-3.5", picked && "cv-on")}
       style={{ width: w, height: h, background: `var(--sticky-${color})`, color: "var(--sticky-ink)" }}
     >

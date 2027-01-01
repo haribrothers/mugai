@@ -281,8 +281,9 @@ export function FurniturePanel({
   return (
     <section
       aria-label={words.tools.furniture}
+      data-float=""
       className={cn(
-        "mg-pop flex w-76 flex-col overflow-hidden rounded-overlay border border-border bg-popover text-ui text-foreground shadow-overlay",
+        "mg-pop flex w-76 flex-col overflow-hidden look-float text-ui text-foreground",
         className,
       )}
     >
@@ -292,7 +293,7 @@ export function FurniturePanel({
           <X size={15} aria-hidden="true" />
         </IconButton>
       </header>
-      <div className="mx-3 mt-1.5 flex h-8 items-center gap-2 rounded-control border border-input bg-surface px-2.5 focus-within:border-ring pointer-coarse:h-11">
+      <div className="mx-3 mt-1.5 flex h-8 items-center gap-2 look-field px-2.5 focus-within:border-ring pointer-coarse:h-11">
         <Search size={14} className="text-muted-foreground" aria-hidden="true" />
         <input
           value={typed}

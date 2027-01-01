@@ -4,7 +4,7 @@ import { Avatar, RolePicker } from "../../src";
 export const about = { group: "Inputs", order: 9, height: 400, width: 760, floats: true } as const;
 
 export const css = `
-.list { width: 520px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.list { width: 520px; margin: 0; padding: 0; list-style: none; }
 .list li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--border); }
 .list li:last-child { border-bottom: 0; }
 .list b { display: block; font-weight: 500; }
@@ -22,7 +22,7 @@ function Example() {
   return (
     <div>
       <p className="cap">Press a role to see what each one can do. The owner's can't be changed here.</p>
-      <ul className="list">
+      <ul className="list look-card">
         {people.map(([name, mail], i) => (
           <li key={mail}>
             <Avatar name={name} size="md" />

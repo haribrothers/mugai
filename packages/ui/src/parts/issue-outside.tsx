@@ -77,7 +77,7 @@ const pullTones: Record<PullState, PillProps["tone"] | "violet"> = {
   merged: "violet",
   draft: "grey",
 };
-const card = "rounded-control border border-border bg-surface px-3 py-2.5";
+const card = "rounded-control look-card px-3 py-2.5";
 
 const Section = ({
   name,
@@ -130,7 +130,7 @@ function Branch({ branch, onCopy }: { branch: string; onCopy?: () => void }) {
         clearTimeout(wait.current);
         wait.current = setTimeout(() => setDid(false), 1400);
       }}
-      className="flex h-8 w-full items-center gap-2 rounded-control border border-border bg-surface px-2.5 text-left hover:border-input-hover"
+      className="flex h-8 w-full items-center gap-2 rounded-control look-card px-2.5 text-left hover:border-input-hover"
     >
       <GitBranch size={14} className="shrink-0 text-muted-foreground" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate font-mono text-meta">{branch}</span>

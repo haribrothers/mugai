@@ -193,6 +193,9 @@
   --ease-exit: var(--ease-exit);
   --ease-in-out: var(--ease-in-out);
   --ease-glide: var(--ease-glide);
+  /* A transition without a time of its own takes the quick one. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
   --transition-duration-fast: var(--duration-fast);
   --transition-duration-base: var(--duration-base);
   --transition-duration-slow: var(--duration-slow);

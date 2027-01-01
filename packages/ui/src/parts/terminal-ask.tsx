@@ -5,8 +5,7 @@ import { Button } from "#ui/button";
 import { Input } from "#ui/input";
 import { Select } from "./select";
 
-const card =
-  "mg-rise my-2 max-w-[680px] rounded-card border border-border bg-popover p-4 font-sans text-ui text-foreground";
+const card = "mg-rise my-2 max-w-[680px] look-card bg-popover p-4 font-sans text-ui text-foreground";
 
 export type TerminalAnswer = "run" | "skip" | "stop" | "always";
 export interface TerminalAskProps {

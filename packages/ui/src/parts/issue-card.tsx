@@ -54,7 +54,7 @@ export function IssueCard({
       }}
       onKeyDown={(e) => e.key === "Enter" && e.target === e.currentTarget && onOpen(e)}
       className={cn(
-        "cursor-pointer rounded-card border border-border bg-surface p-3 transition-[border-color,opacity] hover:border-input-hover",
+        "cursor-pointer look-card p-3 transition-[border-color,opacity] hover:border-input-hover",
         dragging && "opacity-30",
         landed && "mg-landed",
         className,

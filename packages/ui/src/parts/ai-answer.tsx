@@ -119,7 +119,7 @@ export function AiAnswer(props: AiAnswerProps) {
                   <button
                     type="button"
                     onClick={() => onOpen(source.id)}
-                    className="flex h-7 w-full items-center gap-1.5 rounded-control border border-border bg-surface pr-2 pl-1.5 text-meta hover:border-input-hover pointer-coarse:h-touch-min"
+                    className="flex h-7 w-full items-center gap-1.5 rounded-control look-card pr-2 pl-1.5 text-meta hover:border-input-hover pointer-coarse:h-touch-min"
                   >
                     <span className="text-muted-foreground tabular-nums">{n + 1}</span>
                     <ItemMark item={source.item} size={14} />
@@ -266,11 +266,7 @@ export function AiTrouble({ kind, note, spent, onRetry, onSettings, children }: 
   const Icon = troubles[kind];
   const title = words.trouble[kind];
   return (
-    <section
-      role="alert"
-      aria-label={title}
-      className="mg-rise rounded-card border border-border bg-surface p-4 text-ui"
-    >
+    <section role="alert" aria-label={title} className="mg-rise look-card p-4 text-ui">
       <div className="flex items-start gap-3">
         <span
           className={cn(

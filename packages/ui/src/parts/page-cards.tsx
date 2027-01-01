@@ -194,8 +194,7 @@ export function PageCard({ id, onRemove }: { id: string; onRemove?: () => void }
         </span>
       </Missing>
     );
-  const edge =
-    "rounded-card border border-border bg-surface text-ui transition-colors hover:border-input-hover";
+  const edge = "look-card text-ui transition-colors hover:border-input-hover";
   if (item.type === "issue")
     return (
       <div className={cn(edge, "my-2 flex min-h-11 items-center gap-2.5 px-3")}>

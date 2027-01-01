@@ -39,8 +39,7 @@ interface EditProps extends CellProps {
 }
 
 const plainField = "h-full w-full bg-transparent px-2.5 outline-none focus-visible:outline-none";
-const linkChip =
-  "max-w-40 shrink-0 truncate rounded-badge border border-border bg-surface px-1.5 py-0.5 text-meta";
+const linkChip = "max-w-40 shrink-0 truncate rounded-badge look-card px-1.5 py-0.5 text-meta";
 const listRow =
   "flex min-h-8 w-full items-center gap-2 rounded-control px-1.5 py-1 text-left hover:bg-hover pointer-coarse:min-h-touch-min";
 const findField =

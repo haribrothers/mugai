@@ -688,7 +688,7 @@ export function FloorBar({ plan, part, onPart, onChange, onBlocked }: FloorBarPr
     onPart(still(next, part, plan));
   };
   const bar = (label: string, body: ReactNode) => (
-    <div role="toolbar" aria-label={label} className={canvasBar}>
+    <div data-float="" role="toolbar" aria-label={label} className={canvasBar}>
       {body}
       <BarDivider />
       <BarButton
@@ -883,6 +883,7 @@ export function FloorTools({
     <div
       role="toolbar"
       aria-label={words.plan}
+      data-float=""
       className={cn(canvasBar, "absolute left-1/2 z-10 -translate-x-1/2", low ? "bottom-17.5" : "bottom-3")}
     >
       {button("select", MousePointer2, "V")}

@@ -301,7 +301,8 @@ function Callout({ node, path }: { node: PageNode; path: PagePath }) {
         {editable && (
           <span
             contentEditable={false}
-            className="absolute top-2 right-2 hidden gap-1 rounded-full bg-popover p-1 shadow-overlay group-focus-within/c:flex group-hover/c:flex"
+            data-float=""
+            className="absolute top-2 right-2 hidden gap-1 look-float rounded-full border-0 p-1 group-focus-within/c:flex group-hover/c:flex"
           >
             {pageTones.map((t) => (
               <button

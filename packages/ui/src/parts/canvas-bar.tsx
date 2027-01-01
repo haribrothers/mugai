@@ -7,8 +7,7 @@ import { DropdownMenu, DropdownMenuItem } from "#ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { Tooltip } from "#ui/tooltip";
 
-export const canvasBar =
-  "mg-pop flex w-max items-center gap-0.5 rounded-overlay border border-border bg-popover p-1 text-ui text-foreground shadow-overlay";
+export const canvasBar = "mg-pop flex w-max items-center gap-0.5 look-float p-1 text-ui text-foreground";
 /** A quiet button in a bar that opens something. */
 export const barTrigger =
   "reach flex h-8 shrink-0 items-center gap-0.5 rounded-control px-1.5 text-muted-foreground transition-colors duration-fast hover:bg-hover hover:text-foreground";
@@ -214,7 +213,7 @@ export function SizeField({ value, auto, onChange }: SizeFieldProps) {
               placeholder={words.mixed}
               aria-label={words.exactSize}
               onFocus={(e) => e.currentTarget.select()}
-              className="h-8 w-full rounded-control border border-input bg-surface px-2.5 tabular-nums"
+              className="h-8 w-full look-field px-2.5 tabular-nums"
             />
           </form>
           <div className="mt-1.5 grid grid-cols-5 gap-0.5">

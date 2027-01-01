@@ -160,7 +160,7 @@ export function PhoneBar(props: PhoneBarProps) {
           </button>
         </div>
       </header>
-      <main className="phone-page relative min-h-0 flex-1 overflow-clip bg-background text-foreground">
+      <main data-pane="sheet" className="phone-page relative min-h-0 flex-1 overflow-clip text-foreground">
         {props.children}
         {android &&
           create &&

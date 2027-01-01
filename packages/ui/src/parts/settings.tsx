@@ -4,7 +4,7 @@ import { Switch } from "#ui/switch";
 import { Select, type SelectProps } from "./select";
 
 /** The box around the lines of a settings screen. */
-export const settingsPanel = "ring-in overflow-hidden rounded-card border border-border bg-surface";
+export const settingsPanel = "ring-in overflow-hidden look-card";
 
 export interface SettingsTitleProps {
   name: string;

@@ -298,7 +298,7 @@ export function TableBoard({
                   onPointerDown={acts && press(row.id)}
                   style={held?.by && { transform: `translate(${held.by.x}px, ${held.by.y}px)` }}
                   className={cn(
-                    "relative rounded-card border border-border bg-surface p-3 hover:border-input-hover",
+                    "relative look-card p-3 hover:border-input-hover",
                     acts && "cursor-grab",
                     held && "z-10 shadow-overlay",
                   )}
@@ -353,7 +353,7 @@ export function TableGallery({
         return (
           <div
             key={row.id}
-            className="relative overflow-hidden rounded-card border border-border bg-surface transition-colors ring-in hover:border-input-hover"
+            className="relative overflow-hidden look-card transition-colors ring-in hover:border-input-hover"
           >
             <div
               aria-hidden="true"

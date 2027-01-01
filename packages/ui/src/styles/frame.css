@@ -15,6 +15,7 @@
   --input: color-mix(in oklab, var(--frame-foreground) 26%, var(--frame));
   --surface: color-mix(in oklab, var(--frame-foreground) 8%, var(--frame));
   --sidebar: var(--frame);
+  --pane-side: var(--pane-frame);
   --ring: var(--marigold);
   --marigold-subtle: color-mix(in oklab, var(--marigold) 26%, var(--frame));
   --marigold-text: #fbd48c;

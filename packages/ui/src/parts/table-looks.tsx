@@ -239,8 +239,7 @@ const BarButton = ({
 const more =
   "mt-2 flex h-8 items-center gap-1.5 rounded-control px-2 text-muted-foreground hover:bg-hover hover:text-foreground pointer-coarse:h-touch-min";
 const cross = cn(small, "size-8");
-const box =
-  "h-8 min-w-0 flex-1 rounded-control border border-input bg-surface px-2.5 pointer-coarse:h-touch-min";
+const box = "h-8 min-w-0 flex-1 look-field px-2.5 pointer-coarse:h-touch-min";
 const listRow =
   "flex min-h-8 items-center gap-2 rounded-control px-2 text-left pointer-coarse:min-h-touch-min";
 
@@ -470,7 +469,7 @@ export function LookBar({ look, columns, onChange, aside, people, linkable }: Lo
                   <button
                     type="button"
                     onClick={() => put({ down: !sort.down })}
-                    className="flex h-8 w-28 items-center gap-1.5 rounded-control border border-input bg-surface px-2.5 hover:border-input-hover pointer-coarse:h-touch-min"
+                    className="flex h-8 w-28 items-center gap-1.5 look-field px-2.5 hover:border-input-hover pointer-coarse:h-touch-min"
                   >
                     <Way size={14} />
                     {sort.down ? words.goingDown : words.goingUp}

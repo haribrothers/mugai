@@ -73,7 +73,8 @@ export function MessagePage({
   return (
     <As
       role={role === "alert" ? role : undefined}
-      className="grid h-full place-items-center overflow-y-auto bg-background px-6 py-10"
+      data-pane="sheet"
+      className="grid h-full place-items-center overflow-y-auto px-6 py-10"
     >
       <div className="w-full" style={{ maxWidth: width }}>
         {mark && (

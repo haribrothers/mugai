@@ -1,0 +1,153 @@
+/* What surfaces are made of. Flat is the style's own, and Glass lets through what is behind. The values are those of Kolam's Glass, except where the text says that they were measured here.
+   data-look sits on <html>, and on a small sample of a look inside another one. Every name below has the style's own value behind it, so in Flat nothing changes. */
+:root {
+  --radius-glass: 16px;
+}
+
+/* A sample of Flat inside Glass takes back what the look around it set. */
+[data-look="flat"] {
+  --look-backdrop: initial;
+  --overlay-bg: initial;
+  --overlay-filter: initial;
+  --overlay-border-color: initial;
+  --overlay-radius: initial;
+  --overlay-shadow: initial;
+  --float-bg: initial;
+  --float-filter: initial;
+  --float-border-color: initial;
+  --card-bg: initial;
+  --card-border-color: initial;
+  --card-radius: initial;
+  --card-shadow: initial;
+  --field-bg: initial;
+  --field-border-color: initial;
+  --button-radius: initial;
+  --button-outline-bg: initial;
+  --button-border-color: initial;
+  --pane-sheet: initial;
+  --pane-side: initial;
+  --pane-frame: initial;
+}
+
+/* The shape of Glass stays when nothing may shine through. */
+[data-look="glass"] {
+  --overlay-radius: var(--radius-glass);
+  --overlay-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.35), 0 16px 48px -12px rgb(0 0 0 / 0.35);
+  --card-radius: var(--radius-glass);
+  --card-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.25);
+  --button-radius: var(--radius-full);
+}
+
+/* What lets something through. High contrast sets data-transparency="reduce", and then all of it is solid. The grounds of the frame have colours of their own, so the mixes are made again there. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-look="glass"]:where(:not([data-transparency="reduce"], [data-transparency="reduce"] *)),
+  [data-look="glass"]:where(:not([data-transparency="reduce"]))
+    :where(.on-frame, .off-frame, .on-side, .on-bar) {
+    --card-bg: color-mix(in oklab, var(--surface) 70%, transparent);
+    --card-border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --field-bg: color-mix(in oklab, var(--surface) 60%, transparent);
+    --field-border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+    --button-outline-bg: color-mix(in oklab, var(--surface) 55%, transparent);
+    --button-border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+  }
+  [data-look="glass"]:where(:not([data-transparency="reduce"], [data-transparency="reduce"] *)) {
+    --look-backdrop:
+      radial-gradient(at 12% 18%, color-mix(in oklab, var(--chart-1) 50%, transparent) 0, transparent 45%),
+      radial-gradient(at 88% 12%, color-mix(in oklab, var(--chart-3) 45%, transparent) 0, transparent 45%),
+      radial-gradient(at 72% 88%, color-mix(in oklab, var(--chart-2) 45%, transparent) 0, transparent 50%),
+      radial-gradient(at 20% 85%, color-mix(in oklab, var(--chart-5) 35%, transparent) 0, transparent 45%),
+      var(--background);
+    /* Measured: with less, small grey words fall under 4.5 to 1. In light, grey words on the side are close to their limit and the frame is dark over a pale ground; a menu lies over a dimmed window. */
+    --pane-sheet: 84%;
+    --pane-side: 72%;
+    --pane-frame: 95%;
+    --overlay-bg: color-mix(in oklab, var(--popover) 96%, transparent);
+    --overlay-filter: blur(28px) saturate(180%);
+    --overlay-border-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --float-bg: color-mix(in oklab, var(--popover) 80%, transparent);
+    --float-filter: blur(24px) saturate(180%);
+    --float-border-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  }
+  [data-look="glass"]:where(:not([data-transparency="reduce"], [data-transparency="reduce"] *)):where(
+    [data-mode="dark"],
+    [data-mode="dark"] *
+  ) {
+    --pane-side: 84%;
+    --pane-frame: 88%;
+    --overlay-bg: color-mix(in oklab, var(--popover) 66%, transparent);
+    --float-bg: color-mix(in oklab, var(--popover) 63%, transparent);
+    --button-outline-bg: color-mix(in oklab, var(--surface) 60%, transparent);
+  }
+}
+/* The device asks for solid surfaces. Said this way round, and not with "not", because Safari doesn't know the first question and would then never show Glass. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-look="glass"],
+  [data-look="glass"] :where(.on-frame, .off-frame, .on-side, .on-bar) {
+    --look-backdrop: initial;
+    --pane-sheet: initial;
+    --pane-side: initial;
+    --pane-frame: initial;
+    --overlay-bg: initial;
+    --overlay-filter: initial;
+    --overlay-border-color: initial;
+    --float-bg: initial;
+    --float-filter: initial;
+    --float-border-color: initial;
+    --card-bg: initial;
+    --card-border-color: initial;
+    --field-bg: initial;
+    --field-border-color: initial;
+    --button-outline-bg: initial;
+    --button-border-color: initial;
+  }
+}
+
+/* The three surfaces. They are in the component layer, so a class beside them still wins. */
+@layer components {
+  /* A card, a panel, a list with a frame. */
+  .look-card {
+    border: 1px solid var(--card-border-color, var(--border));
+    border-radius: var(--card-radius, var(--radius-card));
+    background: var(--card-bg, var(--surface));
+    box-shadow: var(--card-shadow, none);
+  }
+  /* Without an edge, as Studio's cards are. */
+  .look-card.look-bare {
+    border-width: 0;
+  }
+  /* Anything somebody types or picks in. */
+  .look-field {
+    border: 1px solid var(--field-border-color, var(--input));
+    border-radius: var(--radius-control);
+    background: var(--field-bg, var(--surface));
+  }
+  /* A bar or a small window that floats over the work. It also gets data-float="", which the effects look for. */
+  .look-float {
+    border: 1px solid var(--float-border-color, var(--border));
+    border-radius: var(--overlay-radius, var(--radius-overlay));
+    background: var(--float-bg, var(--popover));
+    box-shadow: var(--overlay-shadow, var(--shadow-overlay));
+    -webkit-backdrop-filter: var(--float-filter, none);
+    backdrop-filter: var(--float-filter, none);
+  }
+
+  /* The grounds of the window: the frame around everything, the side with its lists, the sheet with the work. They don't blur: what is behind them is soft already, and a blur this large costs battery. */
+  [data-pane="sheet"] {
+    background: color-mix(in oklab, var(--background) var(--pane-sheet, 100%), transparent);
+  }
+  [data-pane="side"] {
+    background: color-mix(in oklab, var(--sidebar) var(--pane-side, 100%), transparent);
+  }
+  [data-pane="frame"] {
+    background: color-mix(in oklab, var(--frame) var(--pane-frame, 100%), transparent);
+  }
+}
+
+/* Behind the window, and behind a sample of Glass. */
+body {
+  background: var(--look-backdrop, var(--background));
+  background-attachment: fixed;
+}
+[data-look="glass"]:not(:root) {
+  background: var(--look-backdrop, var(--background));
+}

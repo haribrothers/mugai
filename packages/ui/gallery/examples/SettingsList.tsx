@@ -15,7 +15,7 @@ import { projects } from "../data";
 export const about = { group: "Inputs", order: 8, height: 580, width: 840 } as const;
 
 export const css = `
-.panel { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.panel { overflow: hidden; }
 .on { display: flex; align-items: center; gap: var(--space-2); height: 32px; font-weight: 500; }
 .money { display: flex; align-items: center; gap: var(--space-1\\.5); }
 .grey { color: var(--muted-foreground); }
@@ -41,7 +41,7 @@ function Example() {
         name="What AI may read"
         note="Project by project. This holds for the assistant, for agents and for other AI apps."
       >
-        <div className="panel">
+        <div className="panel look-card">
           {projects.map((p) => (
             <SettingsLine
               key={p.id}
@@ -73,7 +73,7 @@ function Example() {
         note="When the limit is reached, AI stops and says so. It never runs past it."
         end={<Sample>Sample numbers</Sample>}
       >
-        <div className="panel">
+        <div className="panel look-card">
           <SettingsLine name="Monthly limit" note="$6.40 used">
             <label className="money">
               <span className="grey">$</span>

@@ -800,10 +800,10 @@ function Block({ pad, block, k, by, dragging, onGrab }: BlockFrameProps) {
         aria-label={says.blockOf(name ?? language, k + 1, count)}
         style={by ? { transform: `translate3d(0,${Math.round(by)}px,0)` } : undefined}
         className={cn(
-          "group/card relative rounded-card border transition-[border-color,box-shadow] duration-fast",
+          "group/card relative transition-[border-color,box-shadow] duration-fast",
           kind === "text" && !folded
-            ? "border-transparent focus-within:border-border hover:border-border"
-            : "border-border bg-surface focus-within:border-input-hover",
+            ? "rounded-card border border-transparent focus-within:border-border hover:border-border"
+            : "look-card focus-within:border-input-hover",
           dragging === false && "transition-transform",
           dragging && "z-10 border-border bg-surface shadow-overlay",
         )}

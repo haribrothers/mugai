@@ -90,8 +90,8 @@ export function ItemCard(props: ItemCardProps) {
         <div
           onClick={onOpen}
           className={cn(
-            "cursor-pointer overflow-hidden rounded-card border bg-surface transition-colors duration-fast group-hover/card:border-input-hover",
-            picked ? "border-ring ring-2 ring-ring" : "border-border",
+            "cursor-pointer overflow-hidden look-card transition-colors duration-fast group-hover/card:border-input-hover",
+            picked && "border-ring ring-2 ring-ring",
             landed && "landed",
           )}
         >

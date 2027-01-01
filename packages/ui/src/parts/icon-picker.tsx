@@ -127,7 +127,7 @@ export function IconPanel({ value, onPick, onRemove, recent = [], onRecent }: Ic
         onChange={(e) => setTyped(e.target.value)}
         placeholder={find}
         aria-label={find}
-        className="mb-2 h-8 w-full rounded-control border border-input bg-surface px-2.5 outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none"
+        className="mb-2 h-8 w-full look-field px-2.5 outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none"
       />
       {tab === "drawn" && (
         <div className="mb-2 flex justify-between px-0.5" role="group" aria-label={words.icons.colour}>

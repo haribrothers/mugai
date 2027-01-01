@@ -406,7 +406,10 @@ function Add({
         spellCheck={false}
       />
       {asked && !off && (
-        <div className="mg-fade absolute inset-x-0 top-full z-10 mt-1 rounded-card border border-border bg-popover p-1 shadow-overlay">
+        <div
+          data-float=""
+          className="mg-fade absolute inset-x-0 top-full z-10 mt-1 rounded-card look-float p-1"
+        >
           <div id={id} role="listbox" aria-label={words.people}>
             {found.map((c, n) => (
               <button

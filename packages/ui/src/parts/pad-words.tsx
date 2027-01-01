@@ -256,7 +256,8 @@ export function PadWords({
                       id={list}
                       role="listbox"
                       aria-label={words.offers}
-                      className="pointer-events-auto shrink-0 rounded-control border border-border bg-popover p-1 text-ui font-normal shadow-overlay"
+                      data-float=""
+                      className="pointer-events-auto shrink-0 rounded-control look-float p-1 text-ui font-normal"
                     >
                       {found.list.map((offer, i) => (
                         // biome-ignore lint/a11y/useFocusableInteractive: the focus stays in the text, which names the line that is on

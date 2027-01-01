@@ -26,9 +26,14 @@ export function OpeningScreen({ slow = 2500 }: OpeningScreenProps) {
     <div
       role="status"
       aria-label={words.opening}
-      className="mg-fade flex h-full overflow-clip bg-background [animation-delay:120ms] [animation-fill-mode:both]"
+      data-pane="sheet"
+      className="mg-fade flex h-full overflow-clip [animation-delay:120ms] [animation-fill-mode:both]"
     >
-      <div className="w-60 shrink-0 border-r border-border bg-sidebar p-4 max-md:hidden" aria-hidden="true">
+      <div
+        data-pane="side"
+        className="w-60 shrink-0 border-r border-border p-4 max-md:hidden"
+        aria-hidden="true"
+      >
         <Bone className="mb-7 h-7 w-32" />
         {[88, 64, 76, 58, 70].map((w, i) => (
           <Bone key={w} className="mb-3.5 h-3.5" width={`${w}%`} wait={i * 90} />
@@ -50,7 +55,10 @@ export function OpeningScreen({ slow = 2500 }: OpeningScreenProps) {
           </div>
         </div>
         {late && (
-          <div className="mg-rise absolute inset-x-0 bottom-10 mx-auto flex w-fit max-w-[calc(100%-32px)] items-center gap-3 rounded-overlay border border-border bg-popover px-4 py-3 text-ui shadow-overlay">
+          <div
+            data-float=""
+            className="mg-rise absolute inset-x-0 bottom-10 mx-auto flex w-fit max-w-[calc(100%-32px)] items-center gap-3 look-float px-4 py-3 text-ui"
+          >
             <Logo size={24} />
             <p>
               <span className="font-medium">{words.stillOpening}</span>{" "}

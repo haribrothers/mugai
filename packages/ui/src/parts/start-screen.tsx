@@ -11,7 +11,7 @@ export interface StartScreenProps {
 /** The frame of every screen before a workspace is open: words and one thing to do on one side, a picture on the other. */
 export function StartScreen({ art, children, back }: StartScreenProps) {
   return (
-    <main className="relative flex h-full bg-background max-md:flex-col max-md:overflow-y-auto">
+    <main data-pane="sheet" className="relative flex h-full max-md:flex-col max-md:overflow-y-auto">
       <div className="relative flex w-[46%] min-w-[430px] flex-col overflow-y-auto px-12 max-md:order-2 max-md:w-full max-md:min-w-0 max-md:overflow-visible max-md:px-5 max-md:pt-6 max-md:pb-[calc(var(--safe-bottom)+40px)] lg:px-16">
         {back && (
           <div className="absolute top-5 left-10 max-md:static max-md:-mt-2 max-md:mb-1 max-md:-ml-2 lg:left-14">

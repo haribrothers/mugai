@@ -94,7 +94,7 @@ const groups = {
 const site = (value: string) => (/^https?:\/\//i.test(value) ? value : `https://${value}`);
 const quietButton = "flex h-7 min-w-0 items-center rounded-control px-2 hover:bg-hover hover:text-foreground";
 const plain =
-  "border border-input bg-surface outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none";
+  "look-field outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none";
 
 /** One entry of the vault, to read, copy and change. */
 export function VaultEntry(props: VaultEntryProps) {
@@ -161,7 +161,7 @@ function Opened(props: VaultEntryProps) {
           make={props.make}
         />
       ) : entry.fields.length ? (
-        <dl className="mt-5 ring-in overflow-hidden rounded-card border border-border bg-surface">
+        <dl className="mt-5 ring-in overflow-hidden look-card">
           {entry.fields.map((f) => (
             <div key={f.id} className="border-b border-border px-4 py-2.5 last:border-0">
               <dt className="flex items-center justify-between text-meta text-muted-foreground">
@@ -175,9 +175,7 @@ function Opened(props: VaultEntryProps) {
           ))}
         </dl>
       ) : (
-        <p className="mt-5 ring-in rounded-card border border-border bg-surface px-4 py-3 text-muted-foreground">
-          {words.none}
-        </p>
+        <p className="mt-5 ring-in look-card px-4 py-3 text-muted-foreground">{words.none}</p>
       )}
       {!still && (
         <DropdownMenu

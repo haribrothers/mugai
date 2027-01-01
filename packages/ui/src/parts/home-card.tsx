@@ -85,8 +85,8 @@ export function HomeCard(props: HomeCardProps) {
       aria-label={name}
       data-card={id}
       className={cn(
-        "home-card mg-rise relative col-span-full min-h-0 rounded-card",
-        sticky ? "is-sticky bg-(--sticky-yellow)" : "bg-surface",
+        "home-card mg-rise relative col-span-full min-h-0 look-card",
+        sticky && "is-sticky bg-(--sticky-yellow)",
         spans[size],
         props.dragging && "z-10 opacity-60 shadow-overlay",
         arranging && !props.dragging && "ring-1 ring-input",
@@ -154,7 +154,10 @@ function Arrange({ name, size, onSize, onRemove, onGrab, onMoveKey, onMoveEnd, h
       onPointerDown={onGrab}
       className="mg-fade absolute inset-0 cursor-grab rounded-card active:cursor-grabbing"
     >
-      <div className="absolute inset-x-2 top-2 flex items-center gap-1 rounded-control bg-popover p-1 shadow-overlay">
+      <div
+        data-float=""
+        className="absolute inset-x-2 top-2 flex items-center gap-1 look-float rounded-control border-0 bg-popover p-1"
+      >
         <button
           type="button"
           aria-label={words.move(name)}

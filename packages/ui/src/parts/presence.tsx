@@ -109,8 +109,9 @@ export function Following({ person, onStop, above }: FollowingProps) {
       <button
         type="button"
         onClick={onStop}
+        data-float=""
         className={cn(
-          "pointer-events-auto absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-2 rounded-full bg-popover pr-2.5 pl-3 font-medium whitespace-nowrap shadow-overlay pointer-coarse:h-touch-min",
+          "pointer-events-auto absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-2 look-float rounded-full border-0 pr-2.5 pl-3 font-medium whitespace-nowrap pointer-coarse:h-touch-min",
           above ? "bottom-16" : "bottom-4",
         )}
       >
