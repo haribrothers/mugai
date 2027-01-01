@@ -61,7 +61,8 @@ jobs:
       - run: |
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/wayland" && mkdir -m 700 "$XDG_RUNTIME_DIR"
           weston --backend=headless --renderer=gl --width=1400 --height=900 --socket=wl-1 > weston.log 2>&1 &
-          sleep 3
+          # Weston takes a few seconds to open its socket, and a window can't start before that.
+          timeout 60 bash -c 'until [ -S "$XDG_RUNTIME_DIR/wl-1" ]; do sleep 0.5; done' || { cat weston.log; exit 1; }
           export WAYLAND_DISPLAY=wl-1 GDK_BACKEND=wayland
           dbus-run-session /usr/bin/python3 proofs/linux-canvas/window.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
