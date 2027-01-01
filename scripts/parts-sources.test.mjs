@@ -10,7 +10,7 @@ it("the style sheet is what the tokens make", () => {
 });
 
 it("no part has a colour or a blur of its own", () => {
-  // #0000 is nothing at all: a shadow that is off. The palettes of covers are pictures: they are drawn with colours that no look changes.
+  // #0000 is nothing at all: a shadow that is off. The palettes of covers are pictures: they are drawn with colours that no theme changes.
   const files = globSync("src/{parts,kolam}/*.{ts,tsx}", { cwd: ui }).filter(
     (f) => !/(palettes\.ts|cover\.tsx)$/.test(f),
   );

@@ -1,4 +1,4 @@
-/** A cover's own colours. They are the same in every look, so they are values here and not names of the theme. */
+/** A cover's own colours. They are the same in every theme, so they are values here and not tokens. */
 export interface Palette {
   id: string;
   ground: string;

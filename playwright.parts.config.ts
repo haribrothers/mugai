@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** Opens every example of the gallery in the eight looks. One test per part, so more workers or shards make it faster. */
+/** Opens every example of the gallery in the eight themes. One test per part, so more workers or shards make it faster. */
 export default defineConfig({
   testDir: "tests/parts",
   outputDir: "dist/test-results/parts",

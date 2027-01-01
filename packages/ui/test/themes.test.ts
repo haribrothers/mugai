@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { applyLook, cn } from "../src";
+import { applyTheme, cn } from "../src";
 
-describe("applyLook", () => {
+describe("applyTheme", () => {
   it("puts style, mode and contrast on the root, and takes contrast off again", () => {
     const root = document.createElement("html");
-    applyLook({ style: "night", dark: true, highContrast: true }, root);
+    applyTheme({ style: "night", dark: true, highContrast: true }, root);
     expect({ ...root.dataset }).toEqual({ style: "night", mode: "dark", contrast: "high" });
-    applyLook({ style: "studio", dark: false, highContrast: false }, root);
+    applyTheme({ style: "studio", dark: false, highContrast: false }, root);
     expect({ ...root.dataset }).toEqual({ style: "studio", mode: "light" });
   });
 });

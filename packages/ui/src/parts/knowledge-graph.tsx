@@ -460,7 +460,7 @@ export function KnowledgeGraph({
       ask();
     });
     views.observe(el);
-    // The colours are read from the page, so they are read again when its look changes.
+    // The colours are read from the page, so they are read again when its theme changes.
     const looks = new MutationObserver(() => {
       ink = readInks(el, mini ? "--surface" : "--background");
       ask();

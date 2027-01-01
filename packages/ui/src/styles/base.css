@@ -1,4 +1,4 @@
-/* What holds for every screen. The look sits on <html>: data-style (quiet, night, studio), data-mode (light, dark) and, for high contrast, data-contrast="high". */
+/* What holds for every screen. The theme sits on <html>: data-style (quiet, night, studio), data-mode (light, dark) and, for high contrast, data-contrast="high". */
 html,
 body,
 #root {

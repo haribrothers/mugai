@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { lookNames, looks } from "../../packages/ui/gallery/looks";
+import { themeNames, themes } from "../../packages/ui/gallery/themes";
 import { cutOutlines, faintText } from "./in-page";
 
 const examples = join(import.meta.dirname, "../../packages/ui/gallery/examples");
@@ -30,12 +30,12 @@ for (const part of parts)
       }
     });
     await page.setViewportSize(about(part));
-    await page.goto(`/?part=${part}&look=${lookNames[0]}`);
+    await page.goto(`/?part=${part}&theme=${themeNames[0]}`);
     await page.waitForSelector("html[data-ready]", { state: "attached" });
     // What an example opens by itself is open when nothing has changed for a moment.
     await page.waitForTimeout(300);
 
-    const wear = (name: keyof typeof looks) =>
+    const wear = (name: keyof typeof themes) =>
       page.evaluate(async ({ style, dark, highContrast }) => {
         const root = document.documentElement;
         root.dataset.style = style;
@@ -49,18 +49,18 @@ for (const part of parts)
             .filter((a) => a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
             .map((a) => a.finished.catch(() => {})),
         );
-      }, looks[name]);
+      }, themes[name]);
 
-    for (const name of lookNames) {
+    for (const name of themeNames) {
       await wear(name);
-      const { faint, moving, read } = await page.evaluate(faintText, looks[name].highContrast);
+      const { faint, moving, read } = await page.evaluate(faintText, themes[name].highContrast);
       wrong.push(...faint.map((text) => `${name}: contrast ${text}`));
       if (moving) wrong.push(`${name}: ${moving} endless animations, with reduced motion`);
       expect(read, "the example shows no words").toBeGreaterThan(0);
-      // Names, roles and states are the same in every look, so all rules run once and then only the one about colour.
+      // Names, roles and states are the same in every theme, so all rules run once and then only the one about colour.
       // The guards around an open panel are unseen stops that send the focus back inside.
       const axe = new AxeBuilder({ page }).exclude("[data-base-ui-focus-guard]");
-      const { violations } = await (name === lookNames[0]
+      const { violations } = await (name === themeNames[0]
         ? axe.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         : axe.withRules(["color-contrast"])
       ).analyze();
@@ -74,7 +74,7 @@ for (const part of parts)
 
     // Last, because moving the focus closes what is open. The gallery lets a script move it after the first key.
     await page.keyboard.press("Shift");
-    for (const name of lookNames) {
+    for (const name of themeNames) {
       await wear(name);
       const { cut } = await page.evaluate(cutOutlines);
       wrong.push(...cut.map((what) => `${name}: outline cut off, ${what}`));

@@ -1,8 +1,8 @@
 import { parts } from "@mugai/copy";
 import { type ComponentType, StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { applyLook, Button, PartWordsProvider, Toaster } from "../src";
-import { type LookName, lookNames, looks } from "./looks";
+import { applyTheme, Button, PartWordsProvider, Toaster } from "../src";
+import { type ThemeName, themeNames, themes } from "./themes";
 import "../src/styles/index.css";
 import "./gallery.css";
 
@@ -25,8 +25,8 @@ const groups = [...Map.groupBy(Object.entries(examples), ([, { about }]) => abou
 );
 
 const asked = new URLSearchParams(location.search);
-const askedLook = asked.get("look") as LookName | null;
-const firstLook: LookName = askedLook && askedLook in looks ? askedLook : "quiet-light";
+const askedTheme = asked.get("theme") as ThemeName | null;
+const firstTheme: ThemeName = askedTheme && askedTheme in themes ? askedTheme : "quiet-light";
 const part = asked.get("part");
 
 /** Alone, the way a test or a picture needs it. */
@@ -48,9 +48,9 @@ function Bare({ name }: { name: string }) {
 }
 
 function Overview() {
-  const [look, setLook] = useState(firstLook);
+  const [theme, setTheme] = useState(firstTheme);
   const [name, setName] = useState(() => location.hash.slice(1) || "Button");
-  useEffect(() => applyLook(looks[look]), [look]);
+  useEffect(() => applyTheme(themes[theme]), [theme]);
   useEffect(() => {
     const follow = () => setName(location.hash.slice(1) || "Button");
     addEventListener("hashchange", follow);
@@ -72,23 +72,23 @@ function Overview() {
         ))}
       </nav>
       <main>
-        <fieldset className="looks" aria-label="Look">
-          {lookNames.map((id) => (
+        <fieldset className="themes" aria-label="Theme">
+          {themeNames.map((id) => (
             <Button
               key={id}
               size="sm"
-              variant={id === look ? "default" : "secondary"}
-              aria-pressed={id === look}
-              onClick={() => setLook(id)}
+              variant={id === theme ? "default" : "secondary"}
+              aria-pressed={id === theme}
+              onClick={() => setTheme(id)}
             >
               {id}
             </Button>
           ))}
         </fieldset>
         <iframe
-          key={`${name} ${look}`}
+          key={`${name} ${theme}`}
           title={name}
-          src={`?part=${name}&look=${look}`}
+          src={`?part=${name}&theme=${theme}`}
           style={{ width: about?.width ?? 760, height: about?.height ?? 480 }}
         />
       </main>
@@ -108,7 +108,7 @@ if (part) {
   });
 }
 
-applyLook(looks[firstLook]);
+applyTheme(themes[firstTheme]);
 const root = document.getElementById("root");
 if (root)
   createRoot(root).render(

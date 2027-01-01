@@ -1,5 +1,5 @@
 /* Mugai's names for Tailwind. A part says `bg-surface` or `rounded-control` and never a value: the values are in the
-   style sheet of @mugai/ui and change with the look. Tailwind's own colours, corners, shadows and blurs are turned off,
+   style sheet of @mugai/ui and change with the theme. Tailwind's own colours, corners, shadows and blurs are turned off,
    so a name that isn't Mugai's draws nothing. */
 
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
