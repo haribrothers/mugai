@@ -69,6 +69,19 @@
           }
         }
       },
+      "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": {
+            "elements": {
+              "button": "Use Button, IconButton or another part of @mugai/ui, so it follows the look.",
+              "input": "Use Input, Checkbox, Switch or another part of @mugai/ui, so it follows the look.",
+              "textarea": "Use a part of @mugai/ui, so it follows the look.",
+              "select": "Use Select of @mugai/ui, so it follows the look."
+            }
+          }
+        }
+      },
       "complexity": {
         "noImportantStyles": "off"
       },
@@ -78,6 +91,16 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["packages/ui/**", "proofs/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noRestrictedElements": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["**/test/**"],
       "linter": {
