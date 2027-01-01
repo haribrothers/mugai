@@ -8,7 +8,6 @@ Small programs that answer a question before much is built on the answer. Nothin
 | Does CloudKit work for a Mac app from outside the App Store? | [`icloud`](icloud) | Another device reads the same mark that this one wrote |
 | Does a key in iCloud Keychain get from such an app to an iPhone app? | [`icloud`](icloud) | "Look for the key" shows the Mac's mark on the iPhone |
 | Does syncing through a folder hold when devices are away? | [`folder_sync`](../crates/testkit/examples/folder_sync.rs) | In the end every device prints the same mark, with all the words of each |
-| Does a canvas move well on Linux under Wayland? | [`linux-canvas`](linux-canvas) | More than 30 frames a second with 500 shapes |
 | Can a desktop app sign in to Google without a client secret? | [`google-sign-in`](google-sign-in) | Both lines say yes |
 
 The phone page doesn't cover a widget and Face ID yet. Both need the app's own signing, so they follow with it.
@@ -33,7 +32,5 @@ cd proofs/icloud && TEAM=… xcodegen && open ICloudProof.xcodeproj
 ```sh
 cargo run --release -p mugai-testkit --example folder_sync -- ~/Dropbox 1
 ```
-
-**Linux.** `python3 proofs/linux-canvas/window.py`, on a computer with Wayland. It also runs each night, on a machine without a graphics card.
 
 **Google.** With the client id of a "Desktop app": `node proofs/google-sign-in/sign-in.mjs <client id>`
