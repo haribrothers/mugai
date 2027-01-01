@@ -80,6 +80,125 @@ export function faintText(high: boolean): { read: number; faint: string[]; movin
   return { read, faint, moving: moving.length };
 }
 
+/** In Glass what is behind the words isn't one colour, so it is read from a picture of the page without its words. */
+export const withoutWords = `*, *::before, *::after, *::placeholder {
+  -webkit-text-fill-color: transparent !important;
+  text-decoration-color: transparent !important;
+  caret-color: transparent !important;
+}
+/* Somebody else's place in the words is a thin line between two letters. */
+.other {
+  visibility: hidden !important;
+}`;
+
+/** Text that is too faint for the pixels behind it: the same limits as above, at the worst place behind each word. */
+export async function faintOnPicture(png: string): Promise<{ read: number; faint: string[] }> {
+  const image = new Image();
+  image.src = `data:image/png;base64,${png}`;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const pen = canvas.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+  pen.drawImage(image, 0, 0);
+  const all = pen.getImageData(0, 0, image.width, image.height).data;
+  const zoom = image.width / innerWidth;
+  const spot = document.createElement("canvas").getContext("2d", {
+    willReadFrequently: true,
+  }) as CanvasRenderingContext2D;
+  const known = new Map<string, [number, number, number, number]>();
+  const rgba = (color: string) => {
+    let made = known.get(color);
+    if (!made) {
+      spot.clearRect(0, 0, 1, 1);
+      spot.fillStyle = color;
+      spot.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0, a = 0] = spot.getImageData(0, 0, 1, 1).data;
+      made = [r, g, b, a / 255];
+      known.set(color, made);
+    }
+    return made;
+  };
+  const line = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const light = (r: number, g: number, b: number) => 0.2126 * line(r) + 0.7152 * line(g) + 0.0722 * line(b);
+
+  const faint: string[] = [];
+  let read = 0;
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const el = texts.currentNode.parentElement;
+    const text = texts.currentNode.textContent?.trim() ?? "";
+    if (!el || !/[\p{L}\p{N}]/u.test(text)) continue;
+    if (
+      el.closest(
+        "svg, style, [aria-hidden=true], .sr-only, [disabled], [aria-disabled=true], [data-disabled], [inert], [data-cover]",
+      )
+    )
+      continue;
+    // The strokes of a sketch run through its words, in every look.
+    if (el.closest("[data-drawn=sketch]")) continue;
+    const style = getComputedStyle(el);
+    if (style.visibility === "hidden") continue;
+    let fade = 1;
+    for (let up: Element | null = el; up; up = up.parentElement) fade *= Number(getComputedStyle(up).opacity);
+    if (fade < 0.99) continue;
+    const range = document.createRange();
+    range.selectNodeContents(texts.currentNode);
+    const px = Number.parseFloat(style.fontSize);
+    const large = px >= 24 || (px >= 18.6 && Number(style.fontWeight) >= 700);
+    const least = large ? 3 : 4.5;
+    const [r, g, b, a] = rgba(style.color);
+    let worst = Number.POSITIVE_INFINITY;
+    // What a list, a strip or a line that is too short cuts off isn't read.
+    const seen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+    for (let up: Element | null = el; up && up !== document.body; up = up.parentElement) {
+      const around = getComputedStyle(up);
+      const frame = up.getBoundingClientRect();
+      if (around.overflowX !== "visible") {
+        seen.left = Math.max(seen.left, frame.left);
+        seen.right = Math.min(seen.right, frame.right);
+      }
+      if (around.overflowY !== "visible") {
+        seen.top = Math.max(seen.top, frame.top);
+        seen.bottom = Math.min(seen.bottom, frame.bottom);
+      }
+      if (around.position === "fixed") break;
+    }
+    for (const line of range.getClientRects()) {
+      if (line.top < seen.top - 1 || line.bottom > seen.bottom + 1) continue;
+      const left = Math.max(line.left, seen.left);
+      const width = Math.min(line.right, seen.right) - left;
+      if (width < 2) continue;
+      const box = new DOMRect(left, line.top, width, line.height);
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      // Under a dialog, or under another thing, nobody reads it.
+      const top = document.elementFromPoint(x, y);
+      if (!top || !(el.contains(top) || top.contains(el))) continue;
+      const ratios: number[] = [];
+      const right = Math.min(image.width, box.right * zoom);
+      const bottom = Math.min(image.height, box.bottom * zoom);
+      // The middle of the line, where the letters are, and not the line or the card above it.
+      const inset = (box.height * zoom) / 5;
+      for (let j = Math.max(0, Math.round(box.top * zoom + inset)); j < bottom - inset; j += 2)
+        for (let i = Math.max(0, Math.round(box.left * zoom)); i < right; i += 2) {
+          const at = (j * image.width + i) * 4;
+          const [ur = 0, ug = 0, ub = 0] = [all[at], all[at + 1], all[at + 2]];
+          const under = light(ur, ug, ub);
+          const over = light(r * a + ur * (1 - a), g * a + ug * (1 - a), b * a + ub * (1 - a));
+          ratios.push((Math.max(over, under) + 0.05) / (Math.min(over, under) + 0.05));
+        }
+      ratios.sort((one, other) => one - other);
+      // One pixel in fifty may be the edge of a mark that touches the words.
+      worst = Math.min(worst, ratios[Math.floor(ratios.length / 50)] ?? worst);
+    }
+    if (worst === Number.POSITIVE_INFINITY) continue;
+    read++;
+    if (worst < least) faint.push(`${worst.toFixed(2)} instead of ${least}: "${text.slice(0, 40)}"`);
+  }
+  return { read, faint };
+}
+
 /** Puts the focus on every control, and finds the ones without a visible sign of it and the outlines that a list, a strip or a card cuts off. */
 export function cutOutlines(): { focused: number; cut: string[] } {
   const cut: string[] = [];

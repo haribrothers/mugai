@@ -1,23 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { themeNames, themes } from "../../packages/ui/gallery/themes";
+import { about, parts } from "./examples";
 import { cutOutlines, faintText } from "./in-page";
-
-const examples = join(import.meta.dirname, "../../packages/ui/gallery/examples");
-/** What an example says about itself, read without running it. */
-const about = (part: string) => {
-  const line = /export const about = \{([\s\S]*?)\}/.exec(
-    readFileSync(join(examples, `${part}.tsx`), "utf8"),
-  );
-  const size = (name: string) =>
-    Number(new RegExp(`${name}: (\\d+)`).exec(line?.[1] ?? "")?.[1]) || undefined;
-  return { width: size("width") ?? 760, height: size("height") ?? 480 };
-};
-const parts = readdirSync(examples)
-  .filter((file) => file.endsWith(".tsx"))
-  .map((file) => file.slice(0, -".tsx".length));
 
 for (const part of parts)
   test(part, async ({ page }) => {

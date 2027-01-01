@@ -22,3 +22,21 @@ it("no part has a colour or a blur of its own", () => {
     expect(raw, file).toEqual([]);
   }
 });
+
+it("no part draws a surface of its own, so every one follows the look", () => {
+  // What lies on a canvas is drawn like the shapes beside it, and the ground of a square code stays solid.
+  const files = globSync("src/parts/*.tsx", { cwd: ui }).filter(
+    (f) => !/(canvas-item|canvas-lists|qr-code)\.tsx$/.test(f),
+  );
+  for (const file of files) {
+    const own = [...readFileSync(join(ui, file), "utf8").matchAll(/"([^"\n]*)"/g)]
+      .map(([, names]) => names.split(" "))
+      .filter(
+        (names) =>
+          (names.includes("border") && names.includes("bg-surface")) ||
+          (names.includes("bg-popover") && names.includes("shadow-overlay")),
+      )
+      .map((names) => names.join(" "));
+    expect(own, `${file}: use look-card, look-field or look-float`).toEqual([]);
+  }
+});
