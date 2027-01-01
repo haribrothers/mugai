@@ -5,6 +5,7 @@ import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Avatar } from "#ui/avatar";
 import { DropdownMenu, DropdownMenuItem } from "#ui/dropdown-menu";
+import { SmallButton } from "./icon-button";
 import { statePart } from "./issue-parts";
 import { ItemMark, type MarkedItem } from "./item-mark";
 import { PriorityMark } from "./priority-mark";
@@ -120,15 +121,9 @@ function Missing({
         <span className={row}>{children}</span>
       )}
       {onRemove && (
-        <button
-          type="button"
-          aria-label={words.takeOff}
-          title={words.takeOff}
-          onClick={onRemove}
-          className="grid size-7 shrink-0 place-items-center rounded-control hover:bg-hover hover:text-foreground pointer-coarse:size-touch-min"
-        >
+        <SmallButton label={words.takeOff} onClick={onRemove} className="pointer-coarse:size-touch-min">
           <X size={14} />
-        </button>
+        </SmallButton>
       )}
     </div>
   );

@@ -7,8 +7,8 @@ import { useWords } from "#lib/words";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { emojiGroups } from "../icons/emoji.generated";
 import { iconGroups } from "../icons/icons.generated";
-import { SmallButton } from "./copyable";
 import { drawnNames, Glyph, iconId, readIcon, tintColor } from "./glyph";
+import { SmallButton } from "./icon-button";
 
 const emojiList = emojiGroups.map(([name, all]) => {
   const list = all.split("|").map((line) => {

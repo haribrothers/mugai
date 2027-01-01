@@ -5,7 +5,7 @@ import { tabKeys } from "#lib/keys";
 import { clamp, cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Avatar } from "#ui/avatar";
-import { IconButton } from "./icon-button";
+import { IconButton, SmallButton } from "./icon-button";
 
 export interface CanvasMessage {
   /** The name of who wrote it. */
@@ -362,15 +362,13 @@ function RowButton({
   children: ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
+    <SmallButton
+      label={label}
       onClick={onClick}
-      className="grid size-6 place-items-center rounded-control text-muted-foreground transition-colors duration-fast hover:bg-muted-hover hover:text-foreground pointer-coarse:size-11"
+      className="size-6 hover:bg-muted-hover pointer-coarse:size-11"
     >
       {children}
-    </button>
+    </SmallButton>
   );
 }
 

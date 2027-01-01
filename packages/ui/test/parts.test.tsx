@@ -198,14 +198,26 @@ it("RolePicker offers the roles that may be given, and only the word when it is 
 
 it("Copyable copies, says so, and forgets it again", async () => {
   vi.useFakeTimers();
-  const copy = vi.fn();
-  show(<Copyable label="Address" text="https://mugai.example" onCopy={copy} />);
-  fireEvent.click(screen.getByRole("button", { name: "Copy address" }));
-  expect(copy).toHaveBeenCalledWith("https://mugai.example");
-  expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy();
-  act(() => vi.advanceTimersByTime(1500));
-  expect(screen.getByRole("button", { name: "Copy address" })).toBeTruthy();
-  vi.useRealTimers();
+  try {
+    const copy = vi.fn();
+    show(<Copyable label="Address" text="https://mugai.example" onCopy={copy} />);
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy address" })));
+    expect(copy).toHaveBeenCalledWith("https://mugai.example");
+    expect(screen.getByRole("status").textContent).toBe("Copied");
+    act(() => vi.advanceTimersByTime(2100));
+    expect(screen.getByRole("status").textContent).toBe("");
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("Copyable says when copying failed, and selects the text", async () => {
+  show(
+    <Copyable label="Address" text="https://mugai.example" onCopy={() => Promise.reject(new Error("no"))} />,
+  );
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy address" })));
+  expect(screen.getByRole("status").textContent).toContain("Couldn't copy");
+  expect(String(getSelection())).toBe("https://mugai.example");
 });
 
 describe("Field", () => {
@@ -277,7 +289,7 @@ it("buttons that are on say so", () => {
   expect(screen.getByRole("button", { name: "Board" }).getAttribute("aria-pressed")).toBe("false");
 });
 
-it("messages have the right role and heading", () => {
+it("messages have the right role and heading", async () => {
   show(
     <>
       <Notice role="status">Two pictures are too large.</Notice>
@@ -287,7 +299,9 @@ it("messages have the right role and heading", () => {
       <Loading />
     </>,
   );
-  expect(screen.getAllByRole("status")).toHaveLength(2);
+  // The spinner waits a moment, so something quick never shows it.
+  expect(screen.getAllByRole("status")).toHaveLength(1);
+  await waitFor(() => expect(screen.getAllByRole("status")).toHaveLength(2));
   expect(screen.getByRole("alert").textContent).toContain("Ask for a new one.");
   expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual([
     "This link has ended",

@@ -29,6 +29,21 @@
         "src/lib/background.ts": "sha256-vAobFhTFQL5gqdK/lsH1cVA8zmQg25MHY91SOHNN20g="
       }
     },
+    "badge": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/badge.tsx": "sha256-6xv5CeJYWpON9jxWXNkYX/aB/mAjEAFG+K/wEUGQjCE="
+      }
+    },
     "button": {
       "version": "0.2.0",
       "registry": "kolam",
@@ -88,6 +103,21 @@
       ],
       "files": {
         "src/kolam/context-menu.tsx": "sha256-GQh6HHhvFzk3mJST4CIYSEG7fs0FUVBizJwqPlt3yCA="
+      }
+    },
+    "copy-button": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/copy-button.tsx": "sha256-Lc0deCQ9CKFvyYtuheFHPayus+5EymrxwBqruuKklDI="
       }
     },
     "dawn-glow": {
@@ -161,6 +191,21 @@
         "src/kolam/dropdown-menu.tsx": "sha256-vlbpLvtmw6ogm5cOk0Jtq78MPimGjaKF1vJkZ4r1kbQ="
       }
     },
+    "empty-state": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "button"
+      ],
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/empty-state.tsx": "sha256-epbpc8l20MymLiNmp6eR7rMbmhUPdqFaQmoKLbnyF4Q="
+      }
+    },
     "icon": {
       "version": "0.2.0",
       "registry": "kolam",
@@ -210,6 +255,21 @@
       ],
       "files": {
         "src/lib/light-pass.ts": "sha256-uNKGtorMdFvEevK6jP5oYcM7OqCrwLTU/EwvWvMpnKU="
+      }
+    },
+    "native-select": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "uses": [
+        "icon"
+      ],
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/native-select.tsx": "sha256-3bmxEMCjL6laiafbaWXRsct/8UpbwIN3kUDNX6iGFp4="
       }
     },
     "popover": {
@@ -284,6 +344,18 @@
         "src/kolam/slider.tsx": "sha256-jsxcboAPJQJDnxCVbh1DdFJhSJa7Az8IRG88xFdY5ew="
       }
     },
+    "spinner": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/spinner.tsx": "sha256-N4W8NG74iZvT7+Z2Mda8kkXYBaLe8uY2yhi4I2+LKso="
+      }
+    },
     "switch": {
       "version": "0.2.0",
       "registry": "kolam",
@@ -311,6 +383,19 @@
       ],
       "files": {
         "src/kolam/toast.tsx": "sha256-81xKKt2/atWX94jEFyDu5yXjUrE+0ZFmPWL+M3nzE9U="
+      }
+    },
+    "toggle": {
+      "version": "0.2.0",
+      "registry": "kolam",
+      "status": "preview",
+      "primitives": "base-ui",
+      "packages": [
+        "@base-ui/react@^1",
+        "tailwind-variants@^4"
+      ],
+      "files": {
+        "src/kolam/toggle.tsx": "sha256-pdZtCspdwqK/IH6bxTuLy4cc+abJCbr0jRQukeuy7AI="
       }
     },
     "tooltip": {

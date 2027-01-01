@@ -11,6 +11,8 @@ import {
 import { mmss } from "#lib/days";
 import { clamp, cn } from "#lib/utils";
 import { useWords } from "#lib/words";
+import { Button } from "#ui/button";
+import { WordsButton } from "./icon-button";
 
 /** The peaks of a sound for so many bars: each bar is as high as the loudest moment in it. */
 export function fitPeaks(peaks: readonly number[], count: number): number[] {
@@ -111,20 +113,20 @@ export function VoicePlayer({ seconds, peaks = [], url, bars = 64, ref, classNam
 
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <button
-        type="button"
+      <Button
+        size="tool"
         disabled={!can}
         title={can ? undefined : words.voice.silent}
         aria-label={on ? words.voice.pause : words.voice.play}
         onClick={() => (on ? audio.current?.pause() : play())}
-        className="reach grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[background-color,scale] duration-fast hover:bg-primary-hover active:scale-95 disabled:opacity-40"
+        className="size-10 rounded-full active:scale-95"
       >
         {on ? (
           <Pause size={16} fill="currentColor" />
         ) : (
           <Play size={16} fill="currentColor" className="ml-0.5" />
         )}
-      </button>
+      </Button>
       <div
         ref={strip}
         role="slider"
@@ -163,18 +165,17 @@ export function VoicePlayer({ seconds, peaks = [], url, bars = 64, ref, classNam
         {mmss(at || seconds)}
       </span>
       {can && (
-        <button
-          type="button"
+        <WordsButton
           aria-label={words.voice.speed(speed)}
           onClick={() => {
             const next = speeds[(speeds.indexOf(speed) + 1) % speeds.length] ?? 1;
             setSpeed(next);
             if (audio.current) audio.current.playbackRate = next;
           }}
-          className="h-7 w-11 rounded-control text-meta text-muted-foreground tabular-nums hover:bg-hover hover:text-foreground"
+          className="w-11 px-0 tabular-nums"
         >
           {speed}×
-        </button>
+        </WordsButton>
       )}
       {can && (
         // biome-ignore lint/a11y/useMediaCaption: what was said stands in words on the note's own page

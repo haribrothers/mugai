@@ -1,6 +1,7 @@
 import { type ClipboardEvent, type KeyboardEvent, useLayoutEffect, useRef } from "react";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
+import { WordsButton } from "./icon-button";
 import type { PadWordsMoves } from "./pad-words";
 
 const ticked = (line: string) => /^\[x\]/i.test(line);
@@ -136,13 +137,12 @@ export function PadChecks({ text, onText, still, onLeave, onErase, onNext }: Pad
         })}
       </ul>
       {!still && (
-        <button
-          type="button"
+        <WordsButton
           onClick={() => put([...lines, row(false, "")], [lines.length, 0])}
-          className="h-8 rounded-control px-2 text-muted-foreground hover:text-foreground"
+          className="h-8 text-ui"
         >
           {words.addLine}
-        </button>
+        </WordsButton>
       )}
     </div>
   );

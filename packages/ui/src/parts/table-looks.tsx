@@ -19,6 +19,7 @@ import { useWords } from "#lib/words";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub } from "#ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { SegmentedControl } from "#ui/segmented-control";
+import { WordsButton } from "./icon-button";
 import { NameField } from "./name-field";
 import { Select } from "./select";
 import {
@@ -414,13 +415,9 @@ export function LookBar({ look, columns, onChange, aside, people, linkable }: Lo
                 filter.how !== "empty" &&
                 filter.how !== "filled" &&
                 filter.value !== "today" && (
-                  <button
-                    type="button"
-                    onClick={() => fix(filter.id, { value: "today" })}
-                    className="h-8 shrink-0 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover"
-                  >
+                  <WordsButton onClick={() => fix(filter.id, { value: "today" })} className="h-8">
                     {words.today}
-                  </button>
+                  </WordsButton>
                 )}
               <button
                 type="button"

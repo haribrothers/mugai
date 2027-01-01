@@ -3,6 +3,7 @@ import type { Role } from "#lib/types";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { DropdownMenu, DropdownMenuItem } from "#ui/dropdown-menu";
+import { WordsButton } from "./icon-button";
 
 export interface RolePickerProps {
   value: Role;
@@ -25,17 +26,13 @@ export function RolePicker({ value, onChange, options, label, disabled, classNam
       align="end"
       className="w-72"
       trigger={
-        <button
-          type="button"
+        <WordsButton
           aria-label={`${label}: ${roles[value].name}`}
-          className={cn(
-            "flex h-8 items-center gap-1.5 rounded-control px-2.5 hover:bg-hover pointer-coarse:h-touch-min",
-            className,
-          )}
+          className={cn("h-8 shrink px-2.5 text-ui text-foreground pointer-coarse:h-touch-min", className)}
         >
           {roles[value].name}
           <ChevronDown size={13} className="text-muted-foreground" />
-        </button>
+        </WordsButton>
       }
     >
       {options.map((role) => (

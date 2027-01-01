@@ -36,6 +36,9 @@ export const parts = {
   or: "or",
   copy: "Copy",
   copied: "Copied",
+  notCopied: "Couldn't copy. The text is selected, so you can copy it.",
+  textToCopy: "Text to copy",
+  removeThis: (name: string) => (name ? `Remove ${name}` : "Remove"),
   copyThis: (what: string) => `Copy ${what}`,
   palette: {
     title: "Command palette",

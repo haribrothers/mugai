@@ -4,7 +4,7 @@ import { dayDate, isoDay, useDays } from "#lib/days";
 import { grab } from "#lib/grab";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
-import { IconButton } from "./icon-button";
+import { IconButton, WordsButton } from "./icon-button";
 import { PersonFace } from "./issue-parts";
 import { type RowPlace, rowPlace } from "./table-arrange";
 import { ShareBar } from "./table-cell";
@@ -315,15 +315,14 @@ export function TableBoard({
               );
             })}
             {acts && (
-              <button
-                type="button"
+              <WordsButton
                 aria-label={says.newIn(option.name)}
                 onClick={() => acts.onAdd(option.id === none ? null : option.id)}
-                className="flex h-8 items-center gap-1.5 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover"
+                className="h-8"
               >
                 <Plus size={13} />
                 {says.new}
-              </button>
+              </WordsButton>
             )}
           </section>
         );

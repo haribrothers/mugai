@@ -16,6 +16,7 @@ import { useWords } from "#lib/words";
 import { Button } from "#ui/button";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "#ui/dropdown-menu";
 import { Glyph } from "./glyph";
+import { SmallButton, WordsButton } from "./icon-button";
 import { type ItemPicture, ItemThumb } from "./item-thumb";
 import { kindIcons } from "./kind";
 import { PriorityMark } from "./priority-mark";
@@ -125,14 +126,9 @@ export function CreateTiles(props: CreateTilesProps) {
               <h2 className="font-semibold">{says.fresh(names[on])}</h2>
               <span className="flex-1" />
               {props.place?.(on)}
-              <button
-                type="button"
-                aria-label={says.close}
-                onClick={close}
-                className="reach grid size-7 place-items-center rounded-control text-muted-foreground hover:bg-hover"
-              >
+              <SmallButton label={says.close} onClick={close}>
                 <X size={15} aria-hidden="true" />
-              </button>
+              </SmallButton>
             </div>
             {props.panel(on)}
           </motion.div>
@@ -261,15 +257,11 @@ export function PlaceButton({ places, value, onChange, needed }: PlaceButtonProp
     <DropdownMenu
       align="end"
       trigger={
-        <button
-          type="button"
-          aria-label={words.where(here?.name ?? words.choose)}
-          className="reach flex h-7 min-w-0 items-center gap-1.5 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover hover:text-foreground"
-        >
+        <WordsButton aria-label={words.where(here?.name ?? words.choose)} className="min-w-0 shrink">
           {here?.mark ?? <FolderPlus size={14} aria-hidden="true" />}
           <span className="truncate">{here?.name ?? words.choose}</span>
           <ChevronDown size={12} aria-hidden="true" className="shrink-0 text-muted-foreground" />
-        </button>
+        </WordsButton>
       }
     >
       {places.map((place) => (

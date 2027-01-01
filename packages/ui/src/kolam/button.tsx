@@ -106,6 +106,9 @@ export const buttonStyles = tv({
       md: `${controlHeight.md} px-4`,
       lg: `${controlHeight.lg} px-5 text-base`,
       icon: `${controlHeight.md} w-control px-0`,
+      // Ours: 28 px in a bar, a row or a field, with an icon only or with words. The icon keeps its own size, and .reach gives it 44 px to touch.
+      tool: "reach flex size-7 gap-0 px-0 pointer-coarse:min-h-0 pointer-coarse:min-w-0 [&_svg]:size-auto",
+      words: "reach flex h-7 gap-1.5 px-2 text-meta font-normal pointer-coarse:min-h-0 pointer-coarse:min-w-0 [&_svg]:size-auto",
     },
   },
   compoundVariants: [{ variant: "link", class: "px-0" }],
@@ -116,7 +119,7 @@ export type ButtonVariants = VariantProps<typeof buttonStyles>;
 
 export interface ButtonProps extends Omit<ComponentProps<"button">, "children"> {
   variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
-  size?: "sm" | "md" | "lg" | "icon";
+  size?: "sm" | "md" | "lg" | "icon" | "tool" | "words";
   /** Shows the spinner, keeps the width, sets aria-busy and ignores clicks while true. */
   loading?: boolean;
   /** Icon before the label. */
@@ -200,7 +203,7 @@ export function Button({
     if (!loading) setMinWidth(undefined);
   }, [loading]);
 
-  if (process.env.NODE_ENV !== "production" && size === "icon") {
+  if (process.env.NODE_ENV !== "production" && (size === "icon" || size === "tool")) {
     if (!props["aria-label"] && !props["aria-labelledby"]) {
       console.warn("Button: an icon-only button needs an aria-label.");
     }

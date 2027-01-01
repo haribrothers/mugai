@@ -1,6 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "#lib/utils";
-import { useWords } from "#lib/words";
+import { EmptyState as KolamEmptyState } from "#ui/empty-state";
+import { Spinner } from "#ui/spinner";
+import { Toggle } from "#ui/toggle";
 
 export interface EmptyStateProps {
   /** What is not there, in one line. */
@@ -12,11 +14,12 @@ export interface EmptyStateProps {
 }
 export function EmptyState({ title, children, action }: EmptyStateProps) {
   return (
-    <div className="grid justify-items-center gap-1 px-6 py-14 text-center">
-      <p className="font-medium">{title}</p>
-      {children && <p className="max-w-[42ch] text-muted-foreground">{children}</p>}
-      {action && <div className="mt-3">{action}</div>}
-    </div>
+    <KolamEmptyState
+      title={title}
+      description={children}
+      action={action}
+      className="max-w-none px-6 py-14 [&>[data-slot=empty-state-icon]]:hidden"
+    />
   );
 }
 
@@ -41,7 +44,7 @@ export function Head({ title, note, children, className }: HeadProps) {
   );
 }
 
-export interface PageTabProps extends ComponentProps<"button"> {
+export interface PageTabProps extends Omit<ComponentProps<"button">, "value" | "onChange"> {
   /** Whether this is the view on show. One in a row is on. */
   on: boolean;
   /** 14px, before the words. */
@@ -50,30 +53,26 @@ export interface PageTabProps extends ComponentProps<"button"> {
 /** The switch between ways of looking at the same things. */
 export function PageTab({ on, icon, children, className, ...rest }: PageTabProps) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
+    <Toggle
+      size="tool"
+      pressed={on}
       {...rest}
       className={cn(
-        "reach flex h-7 shrink-0 items-center gap-1.5 rounded-control px-2.5 text-meta whitespace-nowrap transition-colors duration-fast",
-        on
-          ? "bg-nav-active font-medium text-foreground"
-          : "text-muted-foreground hover:bg-hover hover:text-foreground",
+        on ? "font-medium" : "font-normal text-muted-foreground hover:text-foreground",
         className,
       )}
     >
       {icon}
       {children}
-    </button>
+    </Toggle>
   );
 }
 
 /** Shown for the moment something heavy takes to load. */
 export function Loading() {
-  const words = useWords();
   return (
-    <div className="grid h-full place-items-center" role="status" aria-label={words.loading}>
-      <span className="size-6 animate-[mg-spin_800ms_linear_infinite] rounded-full border-2 border-input border-t-accent" />
+    <div className="grid h-full place-items-center">
+      <Spinner size="lg" className="text-accent-text" />
     </div>
   );
 }

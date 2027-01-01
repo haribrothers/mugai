@@ -5,8 +5,9 @@ import { clamp, cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { toast } from "#ui/toast";
-import { SmallButton } from "./copyable";
 import { CoverArt } from "./cover";
+import { SmallButton } from "./icon-button";
+import { PageTab } from "./page";
 import { palettes } from "./palettes";
 
 const tabs = ["hills", "moving", "color", "image"] as const;
@@ -59,18 +60,9 @@ export function CoverPicker({ cover, onChange, keep, children, title }: CoverPic
       <PopoverContent className="w-[376px] p-3" aria-label={title ?? words.title}>
         <div className="mb-3 flex items-center gap-1">
           {tabs.map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={tab === id}
-              onClick={() => setTab(id)}
-              className={cn(
-                "h-7 rounded-control px-2.5 text-meta font-medium",
-                tab === id ? "bg-nav-active text-foreground" : "text-muted-foreground hover:bg-hover",
-              )}
-            >
+            <PageTab key={id} on={tab === id} onClick={() => setTab(id)} className="font-medium">
               {words.tabs[id]}
-            </button>
+            </PageTab>
           ))}
           <span className="flex-1" />
           {tab === "hills" && (

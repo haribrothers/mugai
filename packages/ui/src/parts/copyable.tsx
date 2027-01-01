@@ -1,29 +1,6 @@
-import { Check, Copy } from "lucide-react";
-import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
-
-export interface SmallButtonProps extends ComponentProps<"button"> {
-  label: string;
-  children: ReactNode;
-}
-/** A small button with only an icon, inside a field or a line of settings. */
-export function SmallButton({ label, children, className, ...rest }: SmallButtonProps) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      {...rest}
-      className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground disabled:opacity-30",
-        className,
-      )}
-    >
-      {children}
-    </button>
-  );
-}
+import { CopyButton } from "#ui/copy-button";
 
 export interface CopyableProps {
   /** What is copied, and shown as it is. Line breaks stay. */
@@ -31,22 +8,12 @@ export interface CopyableProps {
   /** What it is: "Address", "Command". */
   label: string;
   /** Puts the text on the clipboard. Left out, the browser does it. */
-  onCopy?: (text: string) => void;
+  onCopy?: (text: string) => void | Promise<void>;
   className?: string;
 }
 /** Words to copy somewhere else: an address, a command, a file. */
 export function Copyable({ text, label, onCopy, className }: CopyableProps) {
   const words = useWords();
-  const [did, setDid] = useState(false);
-  const wait = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(wait.current), []);
-  const copy = () => {
-    if (onCopy) onCopy(text);
-    else void navigator.clipboard?.writeText(text);
-    setDid(true);
-    clearTimeout(wait.current);
-    wait.current = setTimeout(() => setDid(false), 1400);
-  };
   return (
     <div
       className={cn(
@@ -64,9 +31,13 @@ export function Copyable({ text, label, onCopy, className }: CopyableProps) {
       >
         {text}
       </pre>
-      <SmallButton label={did ? words.copied : words.copyThis(label.toLowerCase())} onClick={copy}>
-        {did ? <Check size={14} className="text-accent-text" /> : <Copy size={14} />}
-      </SmallButton>
+      <CopyButton
+        value={text}
+        write={onCopy}
+        size="sm"
+        variant="inline"
+        aria-label={words.copyThis(label.toLowerCase())}
+      />
     </div>
   );
 }

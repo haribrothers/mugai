@@ -52,7 +52,7 @@ import {
   type NumbersButtonProps,
   type ResultUse,
 } from "./calc-lines";
-import { IconButton, reveal } from "./icon-button";
+import { IconButton, reveal, SmallButton, WordsButton } from "./icon-button";
 import { IconPicker } from "./icon-picker";
 import { ItemMark } from "./item-mark";
 import { LanguagePicker } from "./language-picker";
@@ -149,9 +149,6 @@ export const padKind = (block: PadBlock): PadKind =>
     : "code";
 const bare = (text: string) => text.replace(/^\[[ x]\]\s?/gim, "");
 const isEmpty = (block: PadBlock) => !bare(block.text).trim();
-const small =
-  "flex h-7 shrink-0 items-center gap-1.5 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover hover:text-foreground";
-
 /** Puts the typing at one end of a block. */
 function enter(root: HTMLElement | null, id: string, end: "start" | "end"): boolean {
   const fields = root?.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>(
@@ -270,14 +267,15 @@ export function Scratchpad(props: ScratchpadProps) {
               onPick={props.onIcon}
               onRemove={props.icon ? () => props.onIcon(undefined) : undefined}
             >
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="tool"
                 aria-label={says.changeIcon}
                 title={says.changeIcon}
-                className="-ml-1.5 grid size-7.5 shrink-0 place-items-center rounded-control transition-colors hover:bg-hover data-popup-open:bg-hover"
+                className="-ml-1.5 size-7.5 text-body data-popup-open:bg-hover"
               >
                 {mark}
-              </button>
+              </Button>
             </IconPicker>
             <input
               value={title}
@@ -323,13 +321,9 @@ export function Scratchpad(props: ScratchpadProps) {
               <DropdownMenu
                 align="end"
                 trigger={
-                  <button
-                    type="button"
-                    aria-label={says.moreAll}
-                    className="grid size-7 place-items-center rounded-control text-muted-foreground hover:bg-hover pointer-coarse:size-11"
-                  >
+                  <SmallButton label={says.moreAll} className="pointer-coarse:size-11">
                     <Ellipsis size={16} />
-                  </button>
+                  </SmallButton>
                 }
               >
                 {onMakePage && (
@@ -400,16 +394,15 @@ export function Scratchpad(props: ScratchpadProps) {
             >
               <Plus size={13} className="mr-1 ml-1.5" aria-hidden="true" />
               {starts.map(([kind, Icon]) => (
-                <button
+                <WordsButton
                   key={kind}
-                  type="button"
                   aria-label={says.add(says.kinds[kind])}
                   onClick={() => pad.add(kind, blocks.length)}
-                  className={cn(small, "pointer-coarse:h-11")}
+                  className="pointer-coarse:h-11"
                 >
                   <Icon size={13} />
                   {says.kinds[kind]}
-                </button>
+                </WordsButton>
               ))}
             </div>
           )}
@@ -627,14 +620,10 @@ function Controls({ pad, block, k, quiet }: BlockProps & { quiet?: string }) {
         </span>
       )}
       {quick && (
-        <button
-          type="button"
-          onClick={quick.onUse}
-          className={cn(small, "text-accent-text hover:text-accent-text")}
-        >
+        <WordsButton onClick={quick.onUse} className="text-accent-text hover:text-accent-text">
           {quick.icon}
           {quick.label}
-        </button>
+        </WordsButton>
       )}
       {block.language === "calc" && !still && (
         <LessonsButton
@@ -650,10 +639,10 @@ function Controls({ pad, block, k, quiet }: BlockProps & { quiet?: string }) {
           <DropdownMenu
             align="end"
             trigger={
-              <button type="button" className={cn(small, "@max-[640px]:hidden")}>
+              <WordsButton className="@max-[640px]:hidden">
                 {says.tools}
                 <ChevronDown size={12} />
-              </button>
+              </WordsButton>
             }
           >
             {pad.tools(block)}
@@ -662,10 +651,10 @@ function Controls({ pad, block, k, quiet }: BlockProps & { quiet?: string }) {
         <DropdownMenu
           align="end"
           trigger={
-            <button type="button" className={cn(small, "@max-[640px]:hidden")}>
+            <WordsButton className="@max-[640px]:hidden">
               {says.send}
               <ChevronDown size={12} />
-            </button>
+            </WordsButton>
           }
         >
           {pad.send(block)}
@@ -676,14 +665,9 @@ function Controls({ pad, block, k, quiet }: BlockProps & { quiet?: string }) {
         <DropdownMenu
           align="end"
           trigger={
-            <button
-              type="button"
-              aria-label={says.more}
-              title={says.more}
-              className="grid size-7 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-            >
+            <SmallButton label={says.more}>
               <Ellipsis size={15} />
-            </button>
+            </SmallButton>
           }
         >
           <MoreItems pad={pad} block={block} k={k} />
@@ -832,19 +816,16 @@ function Block({ pad, block, k, by, dragging, onGrab }: BlockFrameProps) {
               <GripVertical size={14} />
             </button>
           )}
-          <button
-            type="button"
+          <SmallButton
             aria-expanded={!folded}
-            aria-label={folded ? says.unfold : says.fold}
-            title={folded ? says.unfold : says.fold}
+            label={folded ? says.unfold : says.fold}
             onClick={() => fold(!folded)}
-            className="grid size-7 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
           >
             <ChevronRight
               size={14}
               className={cn("transition-transform duration-fast", !folded && "rotate-90")}
             />
-          </button>
+          </SmallButton>
           {pad.naming === id ? (
             <input
               // biome-ignore lint/a11y/noAutofocus: somebody asked to type the name

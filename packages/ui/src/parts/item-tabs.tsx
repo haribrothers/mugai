@@ -8,6 +8,7 @@ import { useWords } from "#lib/words";
 import { ContextMenu } from "#ui/context-menu";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "#ui/dropdown-menu";
 import { DropMark, useCarry, useDrop } from "./carry";
+import { WordsButton } from "./icon-button";
 import { ItemMark, type MarkedItem } from "./item-mark";
 
 export interface OpenItem {
@@ -144,15 +145,14 @@ export function ItemTabs(props: ItemTabsProps) {
           align="end"
           className="max-h-[70vh] min-w-60"
           trigger={
-            <button
-              type="button"
+            <WordsButton
               aria-label={words.count(tabs.length)}
               title={words.all}
-              className="reach flex h-7 shrink-0 items-center gap-0.5 self-center rounded-control px-1.5 text-meta text-muted-foreground tabular-nums hover:bg-hover hover:text-foreground"
+              className="gap-0.5 self-center px-1.5 tabular-nums"
             >
               {tabs.length}
               <ChevronDown size={12} aria-hidden="true" />
-            </button>
+            </WordsButton>
           }
         >
           {tabs.map((tab) => (

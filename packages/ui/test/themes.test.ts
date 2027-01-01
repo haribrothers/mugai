@@ -51,4 +51,5 @@ describe("applyLook", () => {
 it("a text size and a text colour of ours stand side by side", () => {
   expect(cn("text-ui text-foreground", "text-heading")).toBe("text-foreground text-heading");
   expect(cn("rounded-control", "rounded-card")).toBe("rounded-card");
+  expect(cn("h-control [&_svg]:size-icon-sm", "h-10 [&_svg]:size-auto")).toBe("h-10 [&_svg]:size-auto");
 });

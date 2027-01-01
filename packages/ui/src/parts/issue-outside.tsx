@@ -14,7 +14,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { LogoTile, ServiceLogo } from "../logos/service-logo";
-import { SmallButton } from "./copyable";
+import { SmallButton } from "./icon-button";
 import { type PullState, pullInk } from "./issue-parts";
 import { Pill, type PillProps } from "./pill";
 

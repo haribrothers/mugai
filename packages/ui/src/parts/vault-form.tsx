@@ -22,7 +22,7 @@ import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Checkbox } from "#ui/checkbox";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub } from "#ui/dropdown-menu";
-import { IconButton } from "./icon-button";
+import { IconButton, SmallButton } from "./icon-button";
 import {
   PasswordGenerator,
   type PasswordGeneratorProps,
@@ -199,13 +199,9 @@ export function VaultForm({ fields, onChange, onShow, make }: VaultFormProps) {
             <DropdownMenu
               align="end"
               trigger={
-                <button
-                  type="button"
-                  aria-label={says.options(f.label)}
-                  className="mt-3 grid size-7 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-                >
+                <SmallButton label={says.options(f.label)} className="mt-3">
                   <MoreHorizontal size={15} />
-                </button>
+                </SmallButton>
               }
             >
               <DropdownMenuSub label={says.type} icon={<CircleDot size={15} />}>

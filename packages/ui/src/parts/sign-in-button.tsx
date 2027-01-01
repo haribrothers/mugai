@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Button } from "#ui/button";
 import { SignInMark, type SignInWay } from "../logos/sign-in-mark";
 
 export interface SignInButtonProps {
@@ -9,13 +10,13 @@ export interface SignInButtonProps {
 }
 export function SignInButton({ id, children, onClick }: SignInButtonProps) {
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
       onClick={onClick}
-      className="flex h-10 flex-1 basis-0 items-center justify-center gap-2.5 look-field px-3 font-medium whitespace-nowrap transition-colors hover:border-input-hover hover:bg-hover pointer-coarse:h-touch-min"
+      className="flex h-10 flex-1 basis-0 gap-2.5 px-3 hover:border-input-hover [&_svg]:size-auto"
     >
       <SignInMark id={id} />
       {children}
-    </button>
+    </Button>
   );
 }

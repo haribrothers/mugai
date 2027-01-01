@@ -5,7 +5,7 @@ import { useWords } from "#lib/words";
 import { ContextMenu } from "#ui/context-menu";
 import { DropdownMenu } from "#ui/dropdown-menu";
 import { DropMark, useCarry, useDrop } from "./carry";
-import { reveal } from "./icon-button";
+import { reveal, SmallButton } from "./icon-button";
 import { ItemMark, type MarkedItem } from "./item-mark";
 import { type ItemPicture, ItemThumb } from "./item-thumb";
 import { NameField } from "./name-field";
@@ -58,13 +58,9 @@ function Options({ name, menu }: { name: string; menu: ReactNode }) {
       align="end"
       className="min-w-52"
       trigger={
-        <button
-          type="button"
-          aria-label={words.options(name)}
-          className="reach grid size-7 place-items-center rounded-control text-muted-foreground hover:bg-hover"
-        >
+        <SmallButton label={words.options(name)}>
           <MoreHorizontal size={15} aria-hidden="true" />
-        </button>
+        </SmallButton>
       }
     >
       {menu}

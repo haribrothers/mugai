@@ -4,6 +4,7 @@ import type { CanvasLook } from "#lib/canvas";
 import { type CanvasThingProps, useSketch } from "#lib/canvas-context";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
+import { SmallButton } from "./icon-button";
 
 export interface KanbanCard {
   id: string;
@@ -259,15 +260,13 @@ export function CanvasKanban({
           </div>
         ))}
         {onChange && (
-          <button
-            type="button"
-            aria-label={words.addColumn}
-            title={words.addColumn}
+          <SmallButton
+            label={words.addColumn}
             onClick={() => set([...columns, { id: fresh(), name: words.newColumn, cards: [] }])}
-            className="reach grid size-8 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors duration-fast hover:bg-hover hover:text-foreground"
+            className="size-8"
           >
             <Plus size={15} aria-hidden="true" />
-          </button>
+          </SmallButton>
         )}
       </div>
     </div>

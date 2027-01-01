@@ -4,6 +4,7 @@ import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { DropdownMenu, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "#ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
+import { SmallButton, WordsButton } from "./icon-button";
 import { type PadMark, PadWords, type PadWordsMoves } from "./pad-words";
 import { Select } from "./select";
 
@@ -235,15 +236,14 @@ export function NumbersButton({ sample, value, onChange }: NumbersButtonProps) {
     <Popover align="end">
       <PopoverTrigger
         render={
-          <button
-            type="button"
+          <WordsButton
             aria-label={`${numbers.title}: ${sample}`}
             title={numbers.title}
-            className="flex h-7 items-center gap-1.5 rounded-control px-2 text-meta text-muted-foreground tabular-nums hover:bg-hover hover:text-foreground"
+            className="shrink tabular-nums"
           >
             <SlidersHorizontal size={13} />
             <span className="@max-[620px]:hidden">{sample}</span>
-          </button>
+          </WordsButton>
         }
       />
       <PopoverContent aria-label={numbers.title} className="grid w-88 gap-2.5 text-ui">
@@ -279,14 +279,9 @@ export function LessonsButton({
     <Popover align={align}>
       <PopoverTrigger
         render={
-          <button
-            type="button"
-            aria-label={words.learn}
-            title={words.learn}
-            className="grid size-7 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-          >
+          <SmallButton label={words.learn}>
             <CircleHelp size={14} />
-          </button>
+          </SmallButton>
         }
       />
       <PopoverContent

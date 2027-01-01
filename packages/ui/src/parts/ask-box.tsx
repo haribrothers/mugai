@@ -2,6 +2,7 @@ import { ArrowUp, ChevronDown, FileX2, Plus, Square, X } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
+import { Button } from "#ui/button";
 import {
   DropdownMenu,
   DropdownMenuRadioGroup,
@@ -9,7 +10,7 @@ import {
   DropdownMenuSeparator,
 } from "#ui/dropdown-menu";
 import { Glyph } from "./glyph";
-import { IconButton } from "./icon-button";
+import { IconButton, WordsButton } from "./icon-button";
 import { ItemMark, type MarkedItem } from "./item-mark";
 
 /** Something that is read along with the question. */
@@ -151,24 +152,26 @@ export function AskBox(props: AskBoxProps) {
           <Models {...props} />
           <span className="flex-1" />
           {busy ? (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="tool"
               aria-label={words.stop}
               title={words.stop}
               onClick={onStop}
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-muted hover:bg-muted-hover pointer-coarse:size-touch-min"
+              className="size-8 rounded-full pointer-coarse:size-touch-min"
             >
               <Square size={11} fill="currentColor" aria-hidden="true" />
-            </button>
+            </Button>
           ) : (
-            <button
+            <Button
+              size="tool"
               type="submit"
               aria-label={words.ask}
               disabled={!question}
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-fast hover:bg-primary-hover disabled:bg-muted disabled:text-muted-foreground pointer-coarse:size-touch-min"
+              className="size-8 rounded-full disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 pointer-coarse:size-touch-min"
             >
               <ArrowUp size={16} strokeWidth={2.2} aria-hidden="true" />
-            </button>
+            </Button>
           )}
         </div>
       </form>
@@ -185,14 +188,10 @@ function Models({ model, models = [], modelId, onModel, menu }: AskBoxProps) {
       align="start"
       className="min-w-60"
       trigger={
-        <button
-          type="button"
-          aria-label={words.model(model)}
-          className="reach flex h-7 min-w-0 items-center gap-1 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover hover:text-foreground"
-        >
+        <WordsButton aria-label={words.model(model)} className="min-w-0 shrink gap-1">
           <span className="truncate">{model}</span>
           <ChevronDown size={12} aria-hidden="true" />
-        </button>
+        </WordsButton>
       }
     >
       {models.length > 0 && (

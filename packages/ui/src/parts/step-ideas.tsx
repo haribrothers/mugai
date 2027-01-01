@@ -2,7 +2,7 @@ import { ListPlus, RotateCcw, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { useWords } from "#lib/words";
 import { Button } from "#ui/button";
-import { SmallButton } from "./copyable";
+import { SmallButton, WordsButton } from "./icon-button";
 import { Sample } from "./pill";
 
 export interface StepIdeasProps {
@@ -27,12 +27,7 @@ export function StepIdeas({ state, ideas = [], error, from, sample, onAsk, onAdd
   const says = words.issue.ideas;
   if (state !== "here")
     return (
-      <button
-        type="button"
-        disabled={state === "busy"}
-        onClick={onAsk}
-        className="-ml-2 flex h-8 items-center gap-2 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover hover:text-foreground"
-      >
+      <WordsButton disabled={state === "busy"} onClick={onAsk} className="-ml-2 h-8 gap-2">
         {state === "busy" ? (
           <span role="status" className="flex items-center gap-2">
             <span className="breathe text-accent" aria-hidden="true">
@@ -48,7 +43,7 @@ export function StepIdeas({ state, ideas = [], error, from, sample, onAsk, onAdd
             {says.ask}
           </>
         )}
-      </button>
+      </WordsButton>
     );
   return (
     <section aria-label={says.title} className="mg-rise mt-2 look-card p-3.5 text-ui">

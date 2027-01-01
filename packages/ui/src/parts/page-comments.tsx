@@ -3,8 +3,9 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn, reducedMotion } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Avatar } from "#ui/avatar";
+import { Button } from "#ui/button";
 import { CommentTabs } from "./canvas-comment";
-import { IconButton } from "./icon-button";
+import { IconButton, SmallButton } from "./icon-button";
 
 export interface PageTalkMessage {
   id: string;
@@ -251,15 +252,9 @@ const Quote = ({ children }: { children: ReactNode }) => (
   </span>
 );
 const Act = ({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) => (
-  <button
-    type="button"
-    aria-label={label}
-    title={label}
-    onClick={onClick}
-    className="reach grid size-6 place-items-center rounded-control text-muted-foreground hover:bg-muted-hover hover:text-foreground"
-  >
+  <SmallButton label={label} onClick={onClick} className="size-6 hover:bg-muted-hover">
     {children}
-  </button>
+  </SmallButton>
 );
 /** A field to say something. Enter sends, and Shift with Enter starts a line. */
 function Say({
@@ -306,16 +301,9 @@ function Say({
         aria-label={label}
         className="[field-sizing:content] max-h-32 min-h-7 min-w-0 flex-1 resize-none bg-transparent py-1 outline-none placeholder:text-placeholder focus-visible:outline-none"
       />
-      <button
-        type="button"
-        aria-label={words.send}
-        title={words.send}
-        disabled={!text.trim()}
-        onClick={send}
-        className="reach grid size-7 shrink-0 place-items-center rounded-control bg-primary text-primary-foreground transition-opacity disabled:opacity-35"
-      >
+      <Button size="tool" aria-label={words.send} title={words.send} disabled={!text.trim()} onClick={send}>
         <ArrowUp size={15} aria-hidden="true" />
-      </button>
+      </Button>
     </div>
   );
 }

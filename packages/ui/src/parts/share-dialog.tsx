@@ -23,7 +23,7 @@ import { Dialog, DialogContent, DialogTitle, dialogButtons } from "#ui/dialog";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "#ui/dropdown-menu";
 import { Input } from "#ui/input";
 import { Switch } from "#ui/switch";
-import { IconButton } from "./icon-button";
+import { IconButton, WordsButton } from "./icon-button";
 import { Select } from "./select";
 import { settingsPanel } from "./settings";
 
@@ -84,14 +84,13 @@ export function LevelPicker({ value, onChange, onRemove, label, max = "edit" }: 
       align="end"
       className="min-w-44"
       trigger={
-        <button
-          type="button"
+        <WordsButton
           aria-label={`${label}: ${words.levels[value]}`}
-          className="flex h-8 shrink-0 items-center gap-1 rounded-control px-2 text-muted-foreground hover:bg-hover hover:text-foreground pointer-coarse:h-touch-min"
+          className="h-8 gap-1 text-ui pointer-coarse:h-touch-min"
         >
           {words.levels[value]}
           <ChevronDown size={13} aria-hidden="true" />
-        </button>
+        </WordsButton>
       }
     >
       {levels.slice(0, levels.indexOf(max) + 1).map((level) => (

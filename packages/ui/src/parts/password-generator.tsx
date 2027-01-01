@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { SegmentedControl } from "#ui/segmented-control";
 import { Slider } from "#ui/slider";
 import { Switch } from "#ui/switch";
-import { IconButton } from "./icon-button";
+import { IconButton, SmallButton } from "./icon-button";
 import { Spelled } from "./secret-value";
 
 /** 0 is nothing yet, 4 is strong. */
@@ -112,14 +112,9 @@ export function PasswordGenerator({ make, onUse, children }: PasswordGeneratorPr
       <PopoverTrigger
         render={
           children ?? (
-            <button
-              type="button"
-              aria-label={words.make}
-              title={words.make}
-              className="grid size-8 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-            >
+            <SmallButton label={words.make} className="size-8">
               <Dices size={16} />
-            </button>
+            </SmallButton>
           )
         }
       />

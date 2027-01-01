@@ -3,6 +3,7 @@ import { useState } from "react";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
+import { WordsButton } from "./icon-button";
 
 export interface LanguagePickerProps {
   value: string;
@@ -37,17 +38,10 @@ export function LanguagePicker({ value, options, onPick, align = "end", classNam
     <Popover open={open} onOpenChange={show} align={align}>
       <PopoverTrigger
         render={
-          <button
-            type="button"
-            aria-label={words.languageIs(name)}
-            className={cn(
-              "flex h-7 items-center gap-1 rounded-control px-2 text-meta text-muted-foreground hover:bg-hover hover:text-foreground",
-              className,
-            )}
-          >
+          <WordsButton aria-label={words.languageIs(name)} className={cn("shrink gap-1", className)}>
             {name}
             <ChevronDown size={12} />
-          </button>
+          </WordsButton>
         }
       />
       <PopoverContent aria-label={words.language} className="w-52 min-w-0 p-1.5 text-ui">

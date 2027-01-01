@@ -6,6 +6,7 @@ import { useWords } from "#lib/words";
 import { Button } from "#ui/button";
 import { ServiceLogo } from "../logos/service-logo";
 import { AiText } from "./ai-text";
+import { WordsButton } from "./icon-button";
 import { ItemMark, type MarkedItem } from "./item-mark";
 import { KindIcon } from "./kind";
 import { PriorityMark } from "./priority-mark";
@@ -331,18 +332,9 @@ function Asks({ change, onDo, onRefuse, trust, outside, away }: ChangeCardProps)
       ) : (
         trust && (
           <>
-            <button
-              type="button"
-              disabled={nothing}
-              aria-describedby={id}
-              onClick={trust.onAllow}
-              className={cn(
-                small,
-                "reach h-7 rounded-control hover:bg-hover hover:text-foreground disabled:opacity-50",
-              )}
-            >
+            <WordsButton disabled={nothing} aria-describedby={id} onClick={trust.onAllow} className="px-1.5">
               {words.allow}
-            </button>
+            </WordsButton>
             <p id={id} className={cn(small, "basis-full pb-1 text-right text-pretty")}>
               {words.trust(words.may[change.kind], trust)}
             </p>

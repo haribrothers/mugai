@@ -27,7 +27,7 @@ import { useWords } from "#lib/words";
 import { ContextMenu } from "#ui/context-menu";
 import { DropdownMenu, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "#ui/dropdown-menu";
 import { Glyph } from "./glyph";
-import { IconButton, reveal } from "./icon-button";
+import { IconButton, reveal, SmallButton } from "./icon-button";
 import { TerminalAsk, type TerminalAskProps, TerminalFolder, type TerminalFolderProps } from "./terminal-ask";
 import { TerminalTasks, type TerminalTasksProps } from "./terminal-tasks";
 
@@ -313,13 +313,9 @@ export function Terminal(props: TerminalProps) {
             align="end"
             className="min-w-52"
             trigger={
-              <button
-                type="button"
-                aria-label={words.newIn}
-                className="grid h-7 w-6 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-              >
+              <SmallButton label={words.newIn} className="w-6">
                 <ChevronDown size={12} />
-              </button>
+              </SmallButton>
             }
           >
             <DropdownMenuGroup label={words.newInHead}>
@@ -474,15 +470,14 @@ function Row({ session, on, beside, onActive, onSplit, onClose, onRename }: RowP
         </button>
       )}
       <span className={reveal("row")}>
-        <button
-          type="button"
-          aria-label={words.closeThis(name)}
+        <SmallButton
+          label={words.closeThis(name)}
           title={words.close}
           onClick={() => onClose(id)}
-          className="grid size-5 place-items-center rounded-badge text-muted-foreground hover:bg-muted-hover hover:text-foreground"
+          className="size-5 rounded-badge hover:bg-muted-hover"
         >
           <X size={12} />
-        </button>
+        </SmallButton>
       </span>
     </ContextMenu>
   );

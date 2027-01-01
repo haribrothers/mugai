@@ -218,14 +218,15 @@ export function DatabaseTable(props: DatabaseTableProps) {
                 onPick={acts.onIcon}
                 onRemove={icon ? () => acts.onIcon(undefined) : undefined}
               >
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="tool"
                   aria-label={says.changeIcon}
                   title={says.changeIcon}
-                  className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-control transition-colors hover:bg-hover data-popup-open:bg-hover"
+                  className="-ml-1.5 size-9 text-body data-popup-open:bg-hover"
                 >
                   {mark}
-                </button>
+                </Button>
               </IconPicker>
               <input
                 value={title}
@@ -278,15 +279,15 @@ export function DatabaseTable(props: DatabaseTableProps) {
               />
             </label>
             {acts && (
-              <button
-                type="button"
+              <Button
+                size="words"
                 aria-label={says.newRow}
                 onClick={() => add()}
-                className="ml-1 flex h-7 shrink-0 items-center gap-1 rounded-control bg-primary px-2.5 text-meta font-medium whitespace-nowrap text-primary-foreground hover:bg-primary-hover max-md:ml-auto pointer-coarse:h-touch-min"
+                className="ml-1 gap-1 px-2.5 font-medium max-md:ml-auto pointer-coarse:h-touch-min"
               >
                 <Plus size={14} />
                 <span className="max-md:hidden">{says.newRow}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

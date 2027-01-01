@@ -10,6 +10,7 @@ import { Avatar } from "#ui/avatar";
 import { CanvasGrid, CanvasKanban, type GridThing, type KanbanThing } from "./canvas-lists";
 import { CanvasText, inkOnCanvas, Words } from "./canvas-text";
 import { Glyph } from "./glyph";
+import { SmallButton } from "./icon-button";
 import type { MarkedItem } from "./item-mark";
 import { KindMark } from "./kind";
 import { StateMark } from "./state-mark";
@@ -428,15 +429,9 @@ function ItemCard({
         </div>
         {assignee && <Avatar name={assignee} size="xs" />}
         {onOpen && (
-          <button
-            type="button"
-            aria-label={words.openBeside(item.title)}
-            title={words.openBeside(item.title)}
-            onClick={onOpen}
-            className="reach grid size-6 place-items-center rounded-badge text-muted-foreground transition-colors duration-fast hover:bg-hover hover:text-foreground"
-          >
+          <SmallButton label={words.openBeside(item.title)} onClick={onOpen} className="size-6 rounded-badge">
             <ArrowUpRight size={14} aria-hidden="true" />
-          </button>
+          </SmallButton>
         )}
       </div>
       {picture && <div className="h-24 overflow-hidden border-t border-border">{picture}</div>}

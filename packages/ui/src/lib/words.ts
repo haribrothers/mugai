@@ -28,6 +28,11 @@ export interface PartWords {
   or: string;
   copy: string;
   copied: string;
+  /** Said when copying failed. The text is selected then. */
+  notCopied: string;
+  textToCopy: string;
+  /** Names the button that removes one thing. The name can be empty. */
+  removeThis: (name: string) => string;
   /** Names the button that copies one thing. */
   copyThis: (what: string) => string;
   palette: {

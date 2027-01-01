@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "#lib/utils";
+import { Button } from "#ui/button";
 import { Tooltip } from "#ui/tooltip";
 
 export interface IconButtonProps extends Omit<ComponentProps<"button">, "children"> {
@@ -24,20 +25,55 @@ export function IconButton({
 }: IconButtonProps) {
   return (
     <Tooltip content={label} shortcut={shortcut} side={side}>
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="tool"
         aria-label={label}
         aria-pressed={active}
         {...rest}
         className={cn(
-          "reach grid size-7 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors duration-fast hover:bg-hover hover:text-foreground disabled:opacity-40",
+          "text-muted-foreground hover:text-foreground",
           active && "bg-nav-active text-foreground",
           className,
         )}
       >
         {children}
-      </button>
+      </Button>
     </Tooltip>
+  );
+}
+
+export interface SmallButtonProps extends Omit<ComponentProps<"button">, "children"> {
+  label: string;
+  children: ReactNode;
+}
+/** A small button with only an icon, inside a field or a line of settings. */
+export function SmallButton({ label, children, className, ...rest }: SmallButtonProps) {
+  return (
+    <Button
+      variant="ghost"
+      size="tool"
+      aria-label={label}
+      title={label}
+      {...rest}
+      className={cn("text-muted-foreground hover:text-foreground", className)}
+    >
+      {children}
+    </Button>
+  );
+}
+
+/** A small quiet button with words, and an icon where it helps: the choices beside a title, or "Add a line". */
+export function WordsButton({ children, className, ...rest }: ComponentProps<"button">) {
+  return (
+    <Button
+      variant="ghost"
+      size="words"
+      {...rest}
+      className={cn("text-muted-foreground hover:text-foreground", className)}
+    >
+      {children}
+    </Button>
   );
 }
 

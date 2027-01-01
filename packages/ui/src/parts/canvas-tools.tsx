@@ -43,6 +43,7 @@ import {
 import { useCanvasGround } from "#lib/canvas-context";
 import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
+import { Button } from "#ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "#ui/popover";
 import { BarButton, BarDivider } from "./canvas-bar";
 import { ShapeGlyph, ShapeGrid } from "./canvas-shape";
@@ -575,14 +576,9 @@ function DrawText({
           {drawn || <p className="grid h-full place-items-center text-muted-foreground">{words.drawHere}</p>}
         </div>
       )}
-      <button
-        type="button"
-        disabled={empty}
-        onClick={() => onDraw(text)}
-        className="h-9 rounded-control bg-primary font-medium text-primary-foreground hover:bg-primary-hover disabled:opacity-50"
-      >
+      <Button disabled={empty} onClick={() => onDraw(text)} className="flex h-9">
         {words.addDiagram}
-      </button>
+      </Button>
     </div>
   );
 }

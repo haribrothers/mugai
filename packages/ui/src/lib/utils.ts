@@ -1,9 +1,24 @@
 import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-/** Mugai's own text sizes and corners. Without this list they are read as colours, and the colour beside them is dropped. */
+/** Mugai's own text sizes, corners and measures. Without this list a text size is read as a colour and drops the colour beside it, and a height such as `h-control` stays when a part asks for another. */
 export const mergeConfig = {
   extend: {
+    theme: {
+      spacing: [
+        "control",
+        "control-sm",
+        "control-md",
+        "control-lg",
+        "chip",
+        "row",
+        "icon-sm",
+        "icon-md",
+        "icon-lg",
+        "sidebar-width",
+        "touch-min",
+      ],
+    },
     classGroups: {
       "font-size": [
         {

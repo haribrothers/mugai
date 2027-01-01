@@ -18,7 +18,7 @@ import { cn } from "#lib/utils";
 import { useWords } from "#lib/words";
 import { Button } from "#ui/button";
 import { DropdownMenu, DropdownMenuGroup, DropdownMenuItem } from "#ui/dropdown-menu";
-import { IconButton } from "./icon-button";
+import { IconButton, SmallButton, WordsButton } from "./icon-button";
 import { IconPicker } from "./icon-picker";
 import { PasswordStrength } from "./password-generator";
 import { SecretMark, secretIcons } from "./secret-mark";
@@ -92,7 +92,6 @@ const groups = {
   building: ["key", "env", "ssh", "database", "licence", "recovery"],
 } as const satisfies Record<string, readonly SecretKind[]>;
 const site = (value: string) => (/^https?:\/\//i.test(value) ? value : `https://${value}`);
-const quietButton = "flex h-7 min-w-0 items-center rounded-control px-2 hover:bg-hover hover:text-foreground";
 const plain =
   "look-field outline-none placeholder:text-placeholder focus:border-ring focus-visible:outline-none";
 
@@ -181,13 +180,10 @@ function Opened(props: VaultEntryProps) {
         <DropdownMenu
           className="min-w-64"
           trigger={
-            <button
-              type="button"
-              className="mt-2 -ml-2 flex h-8 items-center gap-2 rounded-control px-2 font-medium text-accent-text hover:bg-hover"
-            >
+            <WordsButton className="mt-2 -ml-2 h-8 gap-2 text-ui font-medium text-accent-text hover:text-accent-text">
               <Plus size={15} />
               {words.addField}
-            </button>
+            </WordsButton>
           }
         >
           <VaultFieldItems
@@ -321,10 +317,10 @@ function Heading({
             <>
               <DropdownMenu
                 trigger={
-                  <button type="button" className={cn("-ml-2 gap-1", quietButton)}>
+                  <WordsButton className="-ml-2 gap-1">
                     {words.kinds[kind]}
                     <ChevronDown size={12} />
-                  </button>
+                  </WordsButton>
                 }
               >
                 {(["everyday", "papers", "building"] as const).map((group) => (
@@ -344,15 +340,11 @@ function Heading({
                 <DropdownMenu
                   align="end"
                   trigger={
-                    <button
-                      type="button"
-                      aria-label={words.where(place?.name)}
-                      className={cn("gap-1.5", quietButton)}
-                    >
+                    <WordsButton aria-label={words.where(place?.name)} className="min-w-0 shrink">
                       {place?.mark}
                       <span className="truncate">{place?.name ?? words.noPlace}</span>
                       <ChevronDown size={12} className="shrink-0" />
-                    </button>
+                    </WordsButton>
                   }
                 >
                   {places}
@@ -404,13 +396,9 @@ function Heading({
               <DropdownMenu
                 align="end"
                 trigger={
-                  <button
-                    type="button"
-                    aria-label={words.options(entry.title)}
-                    className="reach grid size-7 place-items-center rounded-control text-muted-foreground hover:bg-hover hover:text-foreground"
-                  >
+                  <SmallButton label={words.options(entry.title)}>
                     <MoreHorizontal size={16} />
-                  </button>
+                  </SmallButton>
                 }
               >
                 {menu}
@@ -466,15 +454,10 @@ function Earlier({ entry, onShow, onCopy }: VaultEntryProps) {
   const earlier = entry.earlier ?? [];
   return (
     <>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="mt-1 -ml-1 flex h-7 items-center gap-1 rounded-control px-1 hover:bg-hover hover:text-foreground"
-      >
+      <WordsButton aria-expanded={open} onClick={() => setOpen(!open)} className="mt-1 -ml-1 gap-1 px-1">
         <ChevronRight size={13} className={cn("transition-transform", open && "rotate-90")} />
         {words.earlier(earlier.length)}
-      </button>
+      </WordsButton>
       {open && (
         <ul className="mg-fade">
           {earlier.map(({ id, label, when, value }) => (
