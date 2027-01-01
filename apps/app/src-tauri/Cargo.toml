@@ -1,0 +1,42 @@
+[package]
+name = "mugai-app"
+description = "Mugai on Mac, Windows, Linux, iPhone, iPad and Android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mugai_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "mugai"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+mugai-contract.workspace = true
+mugai-core.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.13", features = [] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.6"
+objc2-ui-kit = { version = "0.3", default-features = false, features = [
+  "UIDevice",
+  "UIResponder",
+  "UIScrollView",
+  "UIView",
+] }
+
+# As in the workspace, but the entry point that phones need is made by Tauri with unsafe code.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

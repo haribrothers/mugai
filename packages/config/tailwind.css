@@ -1,0 +1,294 @@
+/* Mugai's names for Tailwind. A part says `bg-surface` or `rounded-control` and never a value: the values are in the
+   style sheet of @mugai/ui and change with the theme. Tailwind's own colours, corners, shadows and blurs are turned off,
+   so a name that isn't Mugai's draws nothing. */
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --blur-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-sunken: var(--background-sunken);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-popover: var(--popover);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-placeholder: var(--placeholder);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-hover: var(--input-hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-hover: var(--muted-hover);
+  --color-hover: var(--hover);
+  --color-nav-active: var(--nav-active);
+  --color-segment: var(--segment);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-ring: var(--ring);
+  --color-ring-soft: var(--ring-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info-text: var(--info-text);
+  --color-info-subtle: var(--info-subtle);
+  --color-marigold: var(--marigold);
+  --color-marigold-hover: var(--marigold-hover);
+  --color-marigold-foreground: var(--marigold-foreground);
+  --color-marigold-subtle: var(--marigold-subtle);
+  --color-marigold-text: var(--marigold-text);
+  --color-sidebar: var(--sidebar);
+  --color-frame: var(--frame);
+  --color-frame-foreground: var(--frame-foreground);
+  --color-frame-muted: var(--frame-muted);
+  --color-frame-hover: var(--frame-hover);
+  --color-frame-active: var(--frame-active);
+  --color-track: var(--track);
+  --color-switch-off: var(--switch-off);
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-scrollbar-thumb-hover: var(--scrollbar-thumb-hover);
+  --color-skeleton: var(--skeleton);
+  --color-scrim: var(--scrim);
+  --color-code: var(--code);
+  --color-code-word: var(--code-word);
+  --color-obj-page: var(--obj-page);
+  --color-obj-page-ink: var(--obj-page-ink);
+  --color-obj-canvas: var(--obj-canvas);
+  --color-obj-canvas-ink: var(--obj-canvas-ink);
+  --color-obj-pad: var(--obj-pad);
+  --color-obj-pad-ink: var(--obj-pad-ink);
+  --color-obj-issue: var(--obj-issue);
+  --color-obj-issue-ink: var(--obj-issue-ink);
+  --color-obj-table: var(--obj-table);
+  --color-obj-table-ink: var(--obj-table-ink);
+  --color-obj-secret: var(--obj-secret);
+  --color-obj-secret-ink: var(--obj-secret-ink);
+  --color-obj-runbook: var(--obj-runbook);
+  --color-obj-runbook-ink: var(--obj-runbook-ink);
+  --color-obj-voice: var(--obj-voice);
+  --color-obj-voice-ink: var(--obj-voice-ink);
+  --color-obj-file: var(--obj-file);
+  --color-obj-file-ink: var(--obj-file-ink);
+  --color-obj-cards: var(--obj-cards);
+  --color-obj-cards-ink: var(--obj-cards-ink);
+  --color-obj-project: var(--obj-project);
+  --color-obj-project-ink: var(--obj-project-ink);
+  --color-cv-paper: var(--cv-paper);
+  --color-cv-paper-ink: var(--cv-paper-ink);
+  --color-cv-paper-line: var(--cv-paper-line);
+  --color-cv-green: var(--cv-green);
+  --color-cv-green-ink: var(--cv-green-ink);
+  --color-cv-green-line: var(--cv-green-line);
+  --color-cv-marigold: var(--cv-marigold);
+  --color-cv-marigold-ink: var(--cv-marigold-ink);
+  --color-cv-marigold-line: var(--cv-marigold-line);
+  --color-cv-blue: var(--cv-blue);
+  --color-cv-blue-ink: var(--cv-blue-ink);
+  --color-cv-blue-line: var(--cv-blue-line);
+  --color-cv-pink: var(--cv-pink);
+  --color-cv-pink-ink: var(--cv-pink-ink);
+  --color-cv-pink-line: var(--cv-pink-line);
+  --color-cv-violet: var(--cv-violet);
+  --color-cv-violet-ink: var(--cv-violet-ink);
+  --color-cv-violet-line: var(--cv-violet-line);
+  --color-cv-teal: var(--cv-teal);
+  --color-cv-teal-ink: var(--cv-teal-ink);
+  --color-cv-teal-line: var(--cv-teal-line);
+  --color-cv-red: var(--cv-red);
+  --color-cv-red-ink: var(--cv-red-ink);
+  --color-cv-red-line: var(--cv-red-line);
+  --color-cv-grey: var(--cv-grey);
+  --color-cv-grey-ink: var(--cv-grey-ink);
+  --color-cv-grey-line: var(--cv-grey-line);
+  --color-cv-ink: var(--cv-ink);
+  --color-cv-ink-ink: var(--cv-ink-ink);
+  --color-cv-ink-line: var(--cv-ink-line);
+  --color-cv-none-ink: var(--cv-none-ink);
+  --color-cv-none-line: var(--cv-none-line);
+  --color-sticky-yellow: var(--sticky-yellow);
+  --color-sticky-orange: var(--sticky-orange);
+  --color-sticky-green: var(--sticky-green);
+  --color-sticky-blue: var(--sticky-blue);
+  --color-sticky-pink: var(--sticky-pink);
+  --color-sticky-violet: var(--sticky-violet);
+  --color-sticky-grey: var(--sticky-grey);
+  --color-sticky-ink: var(--sticky-ink);
+  --color-fold-green: var(--fold-green);
+  --color-fold-marigold: var(--fold-marigold);
+  --color-fold-blue: var(--fold-blue);
+  --color-fold-pink: var(--fold-pink);
+  --color-fold-violet: var(--fold-violet);
+  --color-fold-grey: var(--fold-grey);
+  --color-canvas-ground: var(--canvas-ground);
+  --color-grid-dot: var(--grid-dot);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-other: var(--chart-other);
+  --color-term-ground: var(--term-ground);
+  --color-term-text: var(--term-text);
+  --color-term-dim: var(--term-dim);
+  --color-term-path: var(--term-path);
+  --color-term-link: var(--term-link);
+  --color-term-ok: var(--term-ok);
+  --color-term-bad: var(--term-bad);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-foreground: var(--avatar-foreground);
+  --color-scrollbar-track: transparent;
+
+  --radius-tick: var(--radius-tick);
+  --radius-mark: var(--radius-mark);
+  --radius-badge: var(--radius-badge);
+  --radius-control: var(--radius-control);
+  --radius-inner: var(--radius-inner);
+  --radius-overlay: var(--radius-overlay);
+  --radius-card: var(--radius-card);
+  --radius-xs: var(--radius-mark);
+
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-segment: var(--shadow-segment);
+  --shadow-focus-ring: var(--focus-ring);
+  --shadow-focus-halo: var(--focus-halo);
+  --shadow-invalid-halo: var(--invalid-halo);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-hand: var(--font-hand);
+
+  /* Kolam's parts say sm and xs; here both follow the size of the interface text. */
+  --text-sm: var(--ui);
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-xs: calc(var(--ui) - 1px);
+  --text-xs--line-height: calc(1 / 0.75);
+
+  --ease-standard: var(--ease-standard);
+  --ease-enter: var(--ease-enter);
+  --ease-exit: var(--ease-exit);
+  --ease-in-out: var(--ease-in-out);
+  --ease-glide: var(--ease-glide);
+  /* A transition without a time of its own takes the quick one. */
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --transition-duration-slower: var(--duration-slower);
+
+  --spacing-control: var(--control-h);
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-lg: var(--control-lg);
+  --spacing-chip: var(--chip);
+  --spacing-row: var(--row);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-md: var(--icon-md);
+  --spacing-icon-lg: var(--icon-lg);
+  --spacing-sidebar-width: var(--sidebar-width);
+  --spacing-touch-min: var(--touch-min);
+  --container-prose: var(--size-prose);
+}
+
+/* Text. Interface text (ui, and meta one step under it) follows the style; the rest are the same everywhere. */
+@utility text-display {
+  font-size: var(--size-display);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+@utility text-large {
+  font-size: var(--size-large);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+@utility text-title {
+  font-size: var(--size-title);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility text-heading {
+  font-size: var(--size-heading);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility text-read {
+  font-size: var(--size-read);
+  line-height: 1.6;
+}
+@utility text-body {
+  font-size: var(--size-body);
+  line-height: 1.55;
+}
+@utility text-mono {
+  font-size: var(--size-mono);
+  line-height: 1.65;
+}
+@utility text-ui {
+  font-size: var(--ui);
+  line-height: 1.45;
+}
+@utility text-meta {
+  font-size: calc(var(--ui) - 1px);
+  line-height: 1.4;
+}
+@utility text-tiny {
+  font-size: var(--size-tiny);
+  line-height: 1.35;
+}
+@utility text-mini {
+  font-size: var(--size-mini);
+  line-height: 1.5;
+}
+
+/* The room at the sides of a page: in its middle, or over its whole width. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 32px;
+  @media (max-width: 700px) {
+    padding-inline: 16px;
+  }
+}
+@utility wrap-full {
+  width: 100%;
+  padding-inline: 32px;
+  @media (max-width: 700px) {
+    padding-inline: 16px;
+  }
+}
+@utility no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

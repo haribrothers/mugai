@@ -1,0 +1,213 @@
+/* Words on the main topic of a mind map stand on a deep tone of its paint. */
+[data-mode] {
+  --strong: 50%;
+}
+[data-contrast="high"][data-mode="light"] {
+  --strong: 25%;
+}
+
+/* A canvas in the graph. At night its own ink is too close to that of a page. */
+[data-mode] {
+  --graph-canvas: var(--obj-canvas-ink);
+}
+[data-style="night"][data-mode] {
+  --graph-canvas: var(--marigold);
+}
+
+/* Paper that lies on the canvas, and cards a little above it. The shadow is the ink of paper, so it stays dark in the dark. */
+.cv-paper {
+  box-shadow:
+    0 1px 1px color-mix(in oklab, var(--sticky-ink) 10%, transparent),
+    0 8px 14px -8px color-mix(in oklab, var(--sticky-ink) 32%, transparent);
+}
+.cv-lifted {
+  box-shadow: 0 6px 16px -10px color-mix(in oklab, var(--sticky-ink) 35%, transparent);
+}
+.cv-tag {
+  background: color-mix(in oklab, var(--sticky-ink) 10%, transparent);
+}
+[data-contrast="high"] .cv-tag {
+  background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* What is picked. */
+.cv-on {
+  box-shadow:
+    0 0 0 1.5px var(--ring),
+    0 0 0 4px var(--ring-soft);
+}
+.cv-shape-on path:first-of-type {
+  filter: drop-shadow(0 0 2.5px var(--ring));
+}
+.cv-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--ring);
+  border-radius: var(--radius-tick);
+  background: var(--popover);
+  pointer-events: none;
+}
+.cv-point {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ring);
+  border-radius: var(--radius-full);
+  background: var(--popover);
+  pointer-events: none;
+}
+.cv-hit:focus-visible {
+  outline: none;
+  stroke: var(--ring);
+  stroke-opacity: 0.45;
+}
+
+/* Handles on the picked line: hollow at its ends, solid where it bends. They keep their size at every zoom. */
+.cv-grip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transform-origin: 0 0;
+  touch-action: none;
+  cursor: grab;
+}
+.cv-grip::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--popover);
+  border-radius: var(--radius-full);
+  background: var(--ring);
+  transition: scale var(--duration-fast) var(--ease-glide);
+}
+.cv-grip[data-kind="end"] {
+  z-index: 1;
+}
+.cv-grip[data-kind="end"]::before {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--ring);
+  background: var(--popover);
+}
+.cv-grip[data-kind="row"] {
+  cursor: ns-resize;
+}
+.cv-grip[data-kind="row"]::before {
+  width: 22px;
+  height: 9px;
+}
+.cv-grip[data-kind="column"] {
+  cursor: ew-resize;
+}
+.cv-grip[data-kind="column"]::before {
+  width: 9px;
+  height: 22px;
+}
+.cv-grip:hover::before {
+  scale: 1.22;
+}
+@media (pointer: coarse) {
+  .cv-grip {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Dots that travel along a line, and a stamp that lands. */
+@keyframes mg-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.cv-flow {
+  animation: mg-flow 1.1s linear infinite;
+}
+@keyframes mg-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-14deg);
+  }
+}
+.mg-stamp {
+  animation: mg-stamp var(--duration-base) var(--ease-glide);
+}
+@keyframes mg-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Code, with a colour for each kind of word. */
+[data-code="comment"] {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+[data-code="word"] {
+  color: var(--code-word);
+}
+[data-code="string"] {
+  color: var(--accent-text);
+}
+[data-code="number"] {
+  color: var(--marigold-text);
+}
+[data-code="name"] {
+  color: var(--info-text);
+}
+
+/* A comment points at its spot with its lower left corner. */
+.cv-pin {
+  border-radius: 16px 16px 16px 3px;
+}
+
+/* A floor plan. Its walls, doors and windows are tinted when the pointer is over them, and more when they are picked. */
+.fl-edge {
+  border-color: color-mix(in oklab, var(--cv-paper-line) 44%, transparent);
+}
+.fl-hit {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+  vector-effect: non-scaling-stroke;
+}
+.fl-hit[role="button"] {
+  cursor: pointer;
+}
+.fl-hit[role="button"]:hover {
+  fill: color-mix(in oklab, var(--ring) 38%, transparent);
+}
+.fl-hit:focus-visible,
+.fl-hit[data-on] {
+  outline: none;
+  fill: color-mix(in oklab, var(--ring) 60%, transparent);
+  stroke: var(--ring);
+  stroke-width: 2px;
+}
+.fl-hit:is([data-kind="opening"], [data-kind="room"]):is([data-on], :hover, :focus-visible) {
+  fill: color-mix(in oklab, var(--ring) 14%, transparent);
+}
+.fl-hit[data-kind="line"] {
+  fill: none;
+}
+.fl-hit[data-kind="line"]:is([data-on], :hover, :focus-visible) {
+  stroke: color-mix(in oklab, var(--ring) 20%, transparent);
+  stroke-width: 16px;
+}
+.fl-room {
+  fill: color-mix(in oklab, var(--ring) 9%, transparent);
+  stroke: var(--ring);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* The shape of a workspace that is on its way. */
+.pg-bone {
+  animation: mg-pulse 1.8s var(--ease-standard) infinite;
+}

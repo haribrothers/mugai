@@ -1,0 +1,125 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/target",
+      "!**/gen",
+      "!**/*.generated.ts",
+      "!packages/ui/src/kolam",
+      "!packages/ui/src/lib/background.ts",
+      "!packages/ui/src/lib/light-pass.ts",
+      "!packages/ui/src/logos/logos.ts",
+      "!packages/ui/src/styles/tokens.css",
+      "!packages/ui/src/tokens",
+      "!packages/ui/kolam.lock",
+      "!fixtures",
+      "!**/*.md",
+      "!packages/contract/src/made",
+      "!**/pnpm-lock.yaml",
+      "!pnpm-workspace.yaml"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "useSemanticElements": "off",
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": {
+            "inputComponents": ["Input", "Checkbox", "Switch", "SelectField"]
+          }
+        }
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "fetch": "Only packages/contract talks to the core or the network.",
+              "XMLHttpRequest": "Only packages/contract talks to the core or the network.",
+              "WebSocket": "Only packages/contract talks to the core or the network.",
+              "EventSource": "Only packages/contract talks to the core or the network."
+            }
+          }
+        }
+      },
+      "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": {
+            "elements": {
+              "button": "Use Button, IconButton or another part of @mugai/ui, so it follows the look.",
+              "input": "Use Input, Checkbox, Switch or another part of @mugai/ui, so it follows the look.",
+              "textarea": "Use a part of @mugai/ui, so it follows the look.",
+              "select": "Use Select of @mugai/ui, so it follows the look."
+            }
+          }
+        }
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "suspicious": {
+        "noDuplicateCustomProperties": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/ui/**", "proofs/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noRestrictedElements": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/test/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/contract/**", "scripts/**", "proofs/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": "off"
+          }
+        }
+      }
+    }
+  ]
+}

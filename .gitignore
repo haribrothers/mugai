@@ -8,3 +8,4 @@ dist/
 .env.*
 !.env.example
 /docs
+apps/app/src-tauri/gen/schemas/

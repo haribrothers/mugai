@@ -1,0 +1,53 @@
+/* The ways of moving, as data-motion on <html>. Without one, or with "standard", the times of the tokens and the springs of kolam.css hold. A part says duration-base or ease-enter, so it follows by itself. The values are Kolam's. */
+[data-motion="expressive"] {
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+  --duration-slower: 560ms;
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --spring-snappy: 400 28;
+  --spring-gentle: 220 24;
+  --spring-bouncy: 380 14;
+}
+[data-motion="calm"] {
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 440ms;
+  --duration-slower: 640ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring-snappy: 300 34;
+  --spring-gentle: 180 30;
+  --spring-bouncy: 260 26;
+}
+[data-motion="snappy"] {
+  --duration-fast: 80ms;
+  --duration-base: 140ms;
+  --duration-slow: 220ms;
+  --duration-slower: 320ms;
+  --ease-standard: cubic-bezier(0.3, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.5, 0, 1, 1);
+  --spring-snappy: 700 40;
+  --spring-gentle: 400 36;
+  --spring-bouncy: 600 30;
+}
+/* Hardly there: without the small details, such as the marker that glides between tabs. */
+[data-motion="productive"] {
+  --duration-fast: 70ms;
+  --duration-base: 110ms;
+  --duration-slow: 150ms;
+  --duration-slower: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+  --spring-snappy: 600 40;
+  --spring-gentle: 400 40;
+  --spring-bouncy: 500 36;
+  --indicator-stretch: 0;
+  --indicator-lead: 0;
+  --indicator-squash: 0px;
+  --highlight-glide-duration: 0ms;
+  --toast-timer-size: 0px;
+  --tooltip-warm-window: 0ms;
+}

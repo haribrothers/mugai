@@ -1,0 +1,173 @@
+/* A bar that grows from its start, once. */
+@keyframes mg-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.mg-grow {
+  transform-origin: left;
+  animation: mg-grow var(--duration-slow) var(--ease-glide) backwards;
+}
+/* Something that just arrived, or was moved here. */
+@keyframes mg-landed {
+  0%,
+  35% {
+    background-color: var(--marigold-subtle);
+    box-shadow: 0 0 0 2px var(--marigold);
+  }
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+.mg-landed {
+  animation: mg-landed 1100ms ease-out;
+}
+/* The arrow of a terminal while a command runs. */
+@keyframes mg-working {
+  50% {
+    opacity: 0.35;
+  }
+}
+.mg-working {
+  animation: mg-working 1s ease-in-out infinite;
+}
+/* Words in a scratchpad. The field lies under a copy of its words, which has the colours and the results. */
+.mg-pad-words {
+  --pad-font: var(--font-mono);
+  --pad-size: var(--size-mono);
+  --pad-line: 1.7;
+  --pad-gutter: 0px;
+  --pad-side: 14px;
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  font-family: var(--pad-font);
+  font-size: var(--pad-size);
+  line-height: var(--pad-line);
+  tab-size: 4;
+}
+.mg-pad-words[data-words="text"],
+.mg-pad-words[data-words="calc"] {
+  --pad-font: var(--font-sans);
+  --pad-size: var(--size-body);
+  --pad-start: 14px;
+  --pad-end: 10px;
+  overflow: visible;
+}
+.mg-pad-words[data-words="text"] {
+  --pad-line: 1.65;
+  --pad-top: 2px;
+}
+.mg-pad-words[data-words="calc"] {
+  --pad-line: 1.75;
+  --pad-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.mg-pad-words[data-words="code"] {
+  --pad-start: 10px;
+  --pad-top: 2px;
+  --pad-end: 12px;
+}
+.mg-one .mg-pad-words {
+  --pad-top: 10px;
+  --pad-end: 14px;
+}
+.mg-pad-sheet {
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+  padding-block: var(--pad-top) var(--pad-end);
+}
+.mg-pad-sheet[data-wrap] {
+  width: auto;
+}
+.mg-pad-field {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: var(--pad-top) var(--pad-side) var(--pad-end) calc(var(--pad-gutter) + var(--pad-start));
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: inherit;
+  color: var(--foreground);
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--accent);
+  white-space: pre;
+}
+.mg-pad-field::placeholder {
+  color: var(--placeholder);
+  -webkit-text-fill-color: var(--placeholder);
+}
+.mg-pad-field::selection {
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
+}
+.mg-pad-copy {
+  position: relative;
+  pointer-events: none;
+}
+.mg-pad-line {
+  position: relative;
+  padding: 0 var(--pad-side) 0 calc(var(--pad-gutter) + var(--pad-start));
+  white-space: pre;
+}
+.mg-pad-sheet[data-wrap] :is(.mg-pad-line, .mg-pad-field) {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.mg-pad-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pad-gutter);
+  padding-right: 3px;
+  text-align: right;
+  color: var(--faint-foreground);
+}
+.mg-pad-words:focus-within .mg-pad-line[data-on] .mg-pad-number {
+  color: var(--foreground);
+}
+.mg-pad-words[data-words="code"]:focus-within .mg-pad-line[data-on]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--pad-gutter);
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.mg-ink-head {
+  font-weight: 650;
+}
+.mg-ink-name {
+  color: var(--info-text);
+}
+.mg-ink-op,
+.mg-ink-word {
+  color: var(--muted-foreground);
+}
+.mg-ink-note {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.mg-ink-keyword {
+  color: var(--code-word);
+}
+.mg-ink-string {
+  color: var(--accent-text);
+}
+.mg-ink-number {
+  color: var(--marigold-text);
+}
+.mg-ink-gone {
+  color: var(--danger-text);
+}
+.mg-pad-line[data-total] {
+  font-weight: 600;
+}
+.mg-pad-line[data-total] .mg-ink-word {
+  color: var(--foreground);
+}

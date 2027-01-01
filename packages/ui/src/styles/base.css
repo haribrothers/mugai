@@ -1,0 +1,157 @@
+/* What holds for every screen. The theme sits on <html>: data-style (quiet, night, studio), data-mode (light, dark) and, for high contrast, data-contrast="high". */
+html,
+body,
+#root {
+  height: 100%;
+}
+/* What the device itself keeps at the top and the foot of the screen. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+}
+[data-style] {
+  --radius-inner: calc(var(--radius-card) - 4px);
+}
+:root {
+  --radius-inner: calc(var(--radius-card) - 4px);
+}
+body {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--ui);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: color-mix(in oklab, var(--accent) 26%, transparent);
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* In the base layer, so a field that draws its own focus can turn this one off. */
+@layer base {
+  :where(button, a, [tabindex], input, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  /* A list or strip that scrolls or has round corners would cut that outline off, so in there it sits just inside its row. `ring-in` asks for the same in a plain box. */
+  :where(
+      :is(
+        ul,
+        nav,
+        [role="group"],
+        [role="radiogroup"],
+        [role="tablist"],
+        [role="table"],
+        [role="listbox"]
+      )[class*="overflow-"],
+      .no-bar,
+      .ring-in
+    )
+    :where(button, a, [tabindex]):where(:not(.bg-primary, .bg-marigold)):focus-visible {
+    outline-offset: -2px;
+  }
+  /* Rows without corners of their own take those of the card around them, so the card doesn't cut the outline's corners off. */
+  :where(:is(.rounded-card, .look-card)[class*="overflow-"]) :where(button, a, [tabindex]):focus-visible {
+    border-radius: calc(var(--radius-card) - 1px);
+  }
+  /* Room for the outline when something is scrolled into view with the keyboard. */
+  :where(button, a, [tabindex], input, textarea) {
+    scroll-margin: 6px;
+  }
+  /* Here and not outside a layer, so a strip that hides its scrollbar really hides it. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+/* Under a finger. Rows that open something are 44 tall. A smaller button or link keeps its size and has an unseen edge around it: 44 tall, and 44 wide where it stands alone; side by side they only take the gaps, so none covers its neighbour. `reach` asks for the edge by hand; the second list finds the small sizes by their class. Tiles in a grid, such as emoji, have no edge, because the next row is too near. */
+@media (pointer: coarse) {
+  [data-style][data-mode] {
+    --row: 44px;
+  }
+  @layer components {
+    .reach,
+    :is(button, a):is(.h-5, .h-6, .h-7, .h-8, .h-9, .size-5, .size-6, .size-7, .size-8, .size-9):not(
+      [class*="after:"],
+      .w-full,
+      li > :only-child,
+      .grid > *,
+      [role^="menuitem"],
+      [role="option"]
+    ) {
+      position: relative;
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, var(--touch-min));
+        height: var(--touch-min);
+        translate: -50% -50%;
+      }
+      &:not(:only-child)::after {
+        width: calc(100% + 4px);
+      }
+    }
+    :is(button, a):is(.h-7, .h-8, .h-9):is(.w-full, li > :only-child),
+    label.h-8:has(> input) {
+      min-height: var(--touch-min);
+    }
+    /* A strip that scrolls sideways would cut that edge off, so it is taller by as much, in both directions. */
+    .overflow-x-auto:is(.no-bar, [role="tablist"], [role="group"]):not(.border-b) {
+      overflow-y: hidden;
+      padding-block: 8px;
+      margin-block: -8px;
+    }
+  }
+}
+/* What shows when a mouse comes near is always there under a finger. */
+@media (hover: none) {
+  [class*="group-hover"].opacity-0:not(.hover-only, .hover-only *) {
+    opacity: 1;
+  }
+}
+
+/* In the dark a menu or a dialog is lighter than the page, so what is lit or filled on it has to be lighter still. */
+[data-mode="dark"]
+  :is(
+    .bg-popover,
+    .look-float,
+    [data-slot="dropdown-menu-popup"],
+    [data-slot="dropdown-menu-sub-popup"],
+    [data-slot="context-menu-popup"],
+    [data-slot="popover-content"],
+    [data-slot="dialog-content"],
+    [data-slot="sheet-content"],
+    [data-slot="drawer-content"],
+    [data-slot="toast"]
+  ) {
+  --hover: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+  --muted: color-mix(in oklab, var(--foreground) 9%, var(--popover));
+  --muted-hover: color-mix(in oklab, var(--foreground) 16%, var(--popover));
+  --nav-active: color-mix(in oklab, var(--foreground) 14%, var(--popover));
+}
+
+/* Studio tells a card from the page by its colour alone. In high contrast both are white, so it gets a line. */
+[data-contrast="high"][data-style="studio"]
+  :is(.rounded-card.bg-surface, .look-card:not(.is-sticky, .rounded-control, .rounded-badge)) {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* While something is carried, the pointer shows it everywhere and no text gets selected. */
+[data-dragging],
+[data-dragging] * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}

@@ -1,0 +1,11 @@
+/* The fonts come with the app; nothing is fetched from elsewhere. A browser loads only the files that a page needs. */
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+@import "@fontsource-variable/anek-latin/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@import "@fontsource-variable/noto-sans-tamil/index.css";
+@import "@fontsource-variable/noto-sans-devanagari/index.css";
+@import "@fontsource/dm-mono/index.css";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";

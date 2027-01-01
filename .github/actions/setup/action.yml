@@ -1,0 +1,50 @@
+name: Set up
+description: Rust, Node, the packages and the rules as WebAssembly
+inputs:
+  tools:
+    description: More Rust tools, such as cargo-nextest
+    default: ""
+  targets:
+    description: Rust targets besides this computer's own
+    default: ""
+  cache:
+    description: Which jobs share what they compiled
+    required: true
+  screens:
+    description: Whether Node and the packages are needed
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -qy --no-install-recommends libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev
+    - shell: bash
+      env:
+        TARGETS: ${{ inputs.targets }}
+      run: |
+        rustup show active-toolchain || rustup toolchain install
+        for target in $TARGETS; do rustup target add "$target"; done
+        version=$(grep -A1 '^name = "wasm-bindgen"' Cargo.lock | sed -n 's/version = "\(.*\)"/\1/p' | tr -d '\r')
+        echo "WASM_BINDGEN=$version" >> "$GITHUB_ENV"
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: ${{ inputs.cache }}
+        save-if: ${{ github.ref == 'refs/heads/main' }}
+    - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+      with:
+        tool: wasm-bindgen@${{ env.WASM_BINDGEN }}${{ inputs.tools && format(',{0}', inputs.tools) }}
+    - if: inputs.screens == 'true'
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - if: inputs.screens == 'true'
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        cache: pnpm
+    - if: inputs.screens == 'true'
+      shell: bash
+      run: |
+        pnpm install --frozen-lockfile
+        pnpm wasm
