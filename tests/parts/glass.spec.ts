@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { themeNames, themes } from "../../packages/ui/gallery/themes";
 import { about, parts } from "./examples";
@@ -7,7 +8,7 @@ const plain = themeNames.filter((name) => !themes[name].highContrast);
 
 /** Words in Glass, measured on the pixels behind them: over its own soft colours, and over every colour a cover can bring there. */
 for (const part of parts)
-  test(`${part} in Glass`, async ({ page }) => {
+  test(`${part} in Glass`, async ({ page }, info) => {
     const wrong: string[] = [];
     await page.setViewportSize(about(part));
     for (const ground of ["soft", "strong"]) {
@@ -23,6 +24,8 @@ for (const part of parts)
         }, themes[name]);
         const picture = await page.screenshot({ animations: "disabled", caret: "hide" });
         const { faint, read } = await page.evaluate(faintOnPicture, picture.toString("base64"));
+        // The picture it was read from goes with what GitHub keeps of a failed run.
+        if (faint.length) writeFileSync(info.outputPath(`${name} over ${ground}.png`), picture);
         wrong.push(...faint.map((text) => `${name} over ${ground}: contrast ${text}`));
         if (!read) wrong.push(`${name} over ${ground}: no words were read`);
       }
