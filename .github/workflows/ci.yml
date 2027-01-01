@@ -192,7 +192,9 @@ jobs:
           phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
           node scripts/start-app.mjs iphone "$(find apps/app/src-tauri/gen/apple/build -name 'Mugai.app' -type d | head -1)"
-          xcrun simctl io booted screenshot started.png
+      - name: A picture of the iPhone
+        if: always() && matrix.for == 'iPhone'
+        run: xcrun simctl io booted screenshot started.png
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: matrix.for == 'Android'

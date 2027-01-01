@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 
 test("it proves who it is with PKCE, renews, and prints no token", async () => {
@@ -20,7 +21,7 @@ test("it proves who it is with PKCE, renews, and prints no token", async () => {
     );
   }).listen(0, "127.0.0.1");
   await once(google, "listening");
-  const child = spawn(process.execPath, [new URL("./sign-in.mjs", import.meta.url).pathname, "me"], {
+  const child = spawn(process.execPath, [fileURLToPath(new URL("./sign-in.mjs", import.meta.url)), "me"], {
     env: { ...process.env, TOKEN: `http://127.0.0.1:${google.address().port}` },
   });
   let out = "";

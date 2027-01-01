@@ -3,13 +3,19 @@
 //   node scripts/start-app.mjs iphone <Mugai.app>     on the simulator that is running
 //   node scripts/start-app.mjs android <file.apk>     on the emulator that is running
 import { execFileSync, spawn } from "node:child_process";
+import { globSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { createInterface } from "node:readline";
 
 const id = "com.h4loom.mugai";
 const seconds = 120;
 const [kind, file] = process.argv.slice(2);
 const run = (command, ...args) =>
-  execFileSync(command, args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
+  execFileSync(command, args, {
+    stdio: ["ignore", "pipe", "inherit"],
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+  });
 
 const ways = {
   computer: () => spawn(file, [], { stdio: ["ignore", "pipe", "inherit"] }),
@@ -32,6 +38,21 @@ const ways = {
     return log;
   },
 };
+/** What the phone itself knows about the app, for when it didn't say anything. */
+function why() {
+  if (kind !== "iphone") return;
+  const logs = ["simctl", "spawn", "booted", "log", "show", "--style", "compact", "--last", "5m"];
+  try {
+    console.log("What the phone wrote about it:");
+    const lines = run("xcrun", ...logs, "--predicate", 'process == "Mugai"').split("\n");
+    console.log([...lines.slice(0, 40), "…", ...lines.slice(-80)].join("\n"));
+  } catch (e) {
+    console.log(`The log can't be read: ${e.message}`);
+  }
+  for (const report of globSync(`${homedir()}/Library/Logs/DiagnosticReports/Mugai*.ips`))
+    console.log(`It crashed: ${report}\n${readFileSync(report, "utf8").slice(0, 12_000)}`);
+}
+
 if (!file || !Object.hasOwn(ways, kind)) {
   console.error("start-app.mjs computer|iphone|android <file>");
   process.exit(2);
@@ -41,7 +62,10 @@ const app = await ways[kind]();
 const last = [];
 const end = (code, words) => {
   console.log(words);
-  if (code) console.log(last.join("\n"));
+  if (code) {
+    console.log(last.join("\n"));
+    why();
+  }
   app.kill();
   process.exit(code);
 };
